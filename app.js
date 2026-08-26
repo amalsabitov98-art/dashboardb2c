@@ -1,0 +1,270 @@
+const state = {
+  data: null,
+  period: "2026-07",
+  manager: "all",
+};
+
+const $ = (selector) => document.querySelector(selector);
+
+const money = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  maximumFractionDigits: 0,
+});
+
+const moneyOne = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+});
+
+function formatMoney(value) {
+  if (value === null || value === undefined) return "—";
+  return Number.isInteger(value) ? money.format(value) : moneyOne.format(value);
+}
+
+function formatPercent(value, digits = 1) {
+  if (value === null || value === undefined) return "—";
+  return new Intl.NumberFormat("ru-RU", {
+    style: "percent",
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  }).format(value);
+}
+
+function selectedPeriod() {
+  return state.data.periods[state.period];
+}
+
+function selectedManager(period) {
+  if (state.manager === "all") return null;
+  return period.team.find((manager) => manager.id === state.manager) ?? null;
+}
+
+function renderManagerOptions() {
+  const period = selectedPeriod();
+  const current = state.manager;
+  const select = $("#managerFilter");
+  select.innerHTML = '<option value="all">Все менеджеры</option>' + period.team
+    .map((manager) => `<option value="${manager.id}">${manager.name}</option>`)
+    .join("");
+  state.manager = period.team.some((manager) => manager.id === current) ? current : "all";
+  select.value = state.manager;
+}
+
+function renderSummary() {
+  const period = selectedPeriod();
+  const manager = selectedManager(period);
+  const view = manager ?? period;
+  const targetUsable = !manager && Number.isFinite(period.target);
+  const actual = view.grossProfit;
+  const isMinimum = !manager && period.profitIsMinimum;
+
+  $("#grossProfit").textContent = `${isMinimum ? "≥ " : ""}${formatMoney(actual)}`;
+  $("#primaryMetricLabel").textContent = `Gross profit${isMinimum ? " · minimum" : ""}${manager ? ` · ${manager.name}` : ""}`;
+  $("#bookingValue").textContent = formatMoney(view.bookingValue);
+  $("#bookings").textContent = view.bookings.toLocaleString("ru-RU");
+  $("#travellers").textContent = view.travellers.toLocaleString("ru-RU");
+  $("#margin").textContent = `${isMinimum ? "≥ " : ""}${formatPercent(view.grossProfit / view.bookingValue, 2)}`;
+
+  if (targetUsable) {
+    const attainment = actual / period.target;
+    const gap = actual - period.target;
+    $("#attainment").textContent = `${isMinimum ? "≥ " : ""}${formatPercent(attainment, 0)}`;
+    $("#targetProgress").style.width = `${Math.min(attainment * 100, 100)}%`;
+    $("#targetCaption").textContent = `Target ${formatMoney(period.target)}*`;
+    $("#gapCaption").textContent = `${gap >= 0 ? "+" : ""}${formatMoney(gap)}`;
+    $("#gapCaption").style.color = gap >= 0 ? "var(--success)" : "var(--danger)";
+    $("#targetState").textContent = "TARGET NEEDS CONFIRMATION";
+    $("#targetState").className = "state-chip";
+  } else {
+    $("#attainment").textContent = "TARGET N/A";
+    $("#targetProgress").style.width = "0%";
+    $("#targetCaption").textContent = manager ? "Manager target not configured" : "Target not configured";
+    $("#gapCaption").textContent = "—";
+    $("#gapCaption").style.color = "var(--muted)";
+    $("#targetState").textContent = "NO GOVERNED TARGET";
+    $("#targetState").className = "state-chip muted";
+  }
+
+  $("#customerOutstanding").textContent = manager ? "—" : formatMoney(period.customerOutstanding);
+  $("#supplierOutstanding").textContent = manager ? "—" : formatMoney(period.supplierOutstanding);
+
+  const confidence = period.dataConfidence.toUpperCase();
+  $(".banner-kicker").textContent = `DATA CONFIDENCE · ${confidence}`;
+  $("#dataNote").textContent = period.dataNote;
+}
+
+function alertRow(alert) {
+  return `
+    <button class="attention-row" type="button" data-alert-id="${alert.id}">
+      <span class="severity ${alert.severity}">${alert.severity.toUpperCase()}</span>
+      <span class="attention-title"><strong>${alert.title}</strong><small>${alert.objects}</small></span>
+      <span class="attention-impact"><strong>${alert.impact}</strong><small>${alert.type}</small></span>
+      <span class="attention-arrow">›</span>
+    </button>`;
+}
+
+function renderAttention() {
+  const period = selectedPeriod();
+  const alerts = period.alerts;
+  $("#criticalCount").textContent = alerts.filter((alert) => alert.severity === "critical").length;
+  $("#highCount").textContent = alerts.filter((alert) => alert.severity === "high").length;
+  $("#attentionList").innerHTML = alerts.map(alertRow).join("");
+}
+
+function funnelRow(label, actual, plan, denominatorLabel) {
+  const delta = actual - plan;
+  return `
+    <div class="funnel-row">
+      <div class="funnel-row-header"><span>${label}</span><strong class="${delta < 0 ? "negative" : ""}">${formatPercent(actual, 1)} · ${delta >= 0 ? "+" : ""}${(delta * 100).toFixed(1)} pp</strong></div>
+      <div class="funnel-track"><span style="width:${Math.min(actual * 100, 100)}%"></span></div>
+      <div class="funnel-meta"><span>Plan ${formatPercent(plan, 1)}</span><span>${denominatorLabel}</span></div>
+    </div>`;
+}
+
+function renderFunnel() {
+  const snapshot = selectedPeriod().funnelSnapshot;
+  if (!snapshot || state.manager !== "all") {
+    $("#funnelContent").innerHTML = `
+      <div class="empty-state">
+        <div class="empty-symbol">∅</div>
+        <strong>Funnel events недоступны</strong>
+        <p>${state.manager !== "all" ? "Нет manager-level lead assignment." : "В этом периоде нет lead-stage snapshot."}</p>
+      </div>`;
+    return;
+  }
+
+  const qualification = snapshot.qualified / snapshot.leads;
+  const qualificationPlan = snapshot.plan.qualified / snapshot.plan.leads;
+  const leadToSale = snapshot.sales / snapshot.leads;
+  const leadToSalePlan = snapshot.plan.sales / snapshot.plan.leads;
+  $("#funnelContent").innerHTML =
+    funnelRow("Lead → Qualified", qualification, qualificationPlan, `${snapshot.qualified} / ${snapshot.leads}`) +
+    funnelRow("Lead → Sale · surrogate", leadToSale, leadToSalePlan, `${snapshot.sales} / ${snapshot.leads}`) +
+    `<div class="funnel-warning">Snapshot populated through ${snapshot.throughDate}. Sales and leads are not linked by identity. Meeting (${snapshot.meetings}) is an activity and is excluded from canonical stages.</div>`;
+}
+
+function renderTeam() {
+  const period = selectedPeriod();
+  const rows = period.team.map((manager) => {
+    const margin = manager.grossProfit / manager.bookingValue;
+    const highlighted = state.manager === manager.id;
+    const deviation = manager.dataIssue ? "Profit attribution / cost data" : "Lead mix and discipline unavailable";
+    return `
+      <tr${highlighted ? ' class="selected-row"' : ""}>
+        <td><strong>${manager.name}</strong></td>
+        <td>${formatMoney(manager.grossProfit)}</td>
+        <td>${manager.bookings}</td>
+        <td>${formatPercent(margin, 2)}</td>
+        <td class="na">Need lead cohorts</td>
+        <td class="na">Need activities</td>
+        <td><span class="status-cell ${manager.dataIssue ? "issue" : ""}">${deviation}</span></td>
+      </tr>`;
+  });
+  $("#teamTable").innerHTML = rows.join("");
+}
+
+function renderDrivers() {
+  const period = selectedPeriod();
+  $("#driversList").innerHTML = period.destinations.map((destination) => `
+    <div class="driver">
+      <span title="${destination.name}">${destination.name}</span>
+      <strong>${formatMoney(destination.grossProfit)}</strong>
+      <small>${destination.bookings} bookings · ${formatMoney(destination.bookingValue)} value</small>
+    </div>`).join("");
+}
+
+function findAlert(alertId) {
+  for (const period of Object.values(state.data.periods)) {
+    const alert = period.alerts.find((item) => item.id === alertId);
+    if (alert) return alert;
+  }
+  return null;
+}
+
+function openDrawer(alertId) {
+  const alert = findAlert(alertId);
+  if (!alert) return;
+  $("#drawerSeverity").textContent = `${alert.severity.toUpperCase()} · ${alert.type.toUpperCase()}`;
+  $("#drawerSeverity").style.color = alert.severity === "critical" ? "var(--danger)" : "var(--warning)";
+  $("#drawerTitle").textContent = alert.title;
+  $("#drawerObjects").textContent = alert.objects;
+  $("#drawerImpact").textContent = alert.impact;
+  $("#drawerEvidence").textContent = alert.evidence;
+  $("#drawerAction").textContent = alert.action;
+  $("#drawerBackdrop").hidden = false;
+  $("#detailDrawer").classList.add("open");
+  $("#detailDrawer").setAttribute("aria-hidden", "false");
+}
+
+function closeDrawer() {
+  $("#detailDrawer").classList.remove("open");
+  $("#detailDrawer").setAttribute("aria-hidden", "true");
+  window.setTimeout(() => { $("#drawerBackdrop").hidden = true; }, 240);
+}
+
+function render() {
+  renderSummary();
+  renderAttention();
+  renderFunnel();
+  renderTeam();
+  renderDrivers();
+}
+
+function bindEvents() {
+  $("#periodFilter").addEventListener("change", (event) => {
+    state.period = event.target.value;
+    state.manager = "all";
+    renderManagerOptions();
+    render();
+  });
+
+  $("#managerFilter").addEventListener("change", (event) => {
+    state.manager = event.target.value;
+    render();
+  });
+
+  document.addEventListener("click", (event) => {
+    const row = event.target.closest("[data-alert-id]");
+    const direct = event.target.closest("[data-open-alert]");
+    if (row) openDrawer(row.dataset.alertId);
+    if (direct) openDrawer(direct.dataset.openAlert);
+  });
+
+  $("#closeDrawer").addEventListener("click", closeDrawer);
+  $("#drawerBackdrop").addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeDrawer(); });
+
+  $("#openDataPolicy").addEventListener("click", () => $("#dataDialog").showModal());
+  $("#openForecastRequirements").addEventListener("click", () => $("#dataDialog").showModal());
+  $("#closeDataPolicy").addEventListener("click", () => $("#dataDialog").close());
+
+  document.querySelectorAll("a.nav-item").forEach((item) => {
+    item.addEventListener("click", () => {
+      document.querySelectorAll(".nav-item").forEach((nav) => nav.classList.remove("active"));
+      item.classList.add("active");
+    });
+  });
+}
+
+async function init() {
+  try {
+    const response = await fetch("data/dashboard.json");
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    state.data = await response.json();
+    renderManagerOptions();
+    bindEvents();
+    render();
+  } catch (error) {
+    document.body.innerHTML = `
+      <main class="load-error">
+        <p class="eyebrow">DATA LOAD ERROR</p>
+        <h1>Не удалось открыть dashboard data</h1>
+        <p>Запустите проект через локальный HTTP server. ${String(error)}</p>
+      </main>`;
+  }
+}
+
+init();
