@@ -5,6 +5,9 @@ analysis/
 *.xls
 *.pdf
 
+# Пустой шаблон для заполнения - персональных данных в нём нет.
+!template/*.xlsx
+
 # Local tooling
 .DS_Store
 Thumbs.db
