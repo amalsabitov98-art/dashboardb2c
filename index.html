@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Turon Tour B2C Sales Command Center for management by exception." />
+    <title>Turon Tour Sales Command Center</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Основная навигация">
+        <a class="brand" href="#overview" aria-label="Turon Tour Command Center">
+          <span class="brand-mark" aria-hidden="true">TT</span>
+          <span><strong>Turon Tour</strong><small>B2C SALES CONTROL</small></span>
+        </a>
+
+        <nav class="primary-nav">
+          <a class="nav-item active" href="#overview"><span>01</span>Overview</a>
+          <a class="nav-item" href="#attention"><span>02</span>Attention</a>
+          <a class="nav-item" href="#funnel"><span>03</span>Funnel</a>
+          <span class="nav-item disabled" aria-disabled="true"><span>04</span>Pipeline <small>SPEC</small></span>
+          <a class="nav-item" href="#team"><span>05</span>Team</a>
+          <a class="nav-item" href="#forecast"><span>06</span>Forecast</a>
+          <a class="nav-item" href="#drivers"><span>07</span>Sources <small>SPEC</small></a>
+          <span class="nav-item disabled" aria-disabled="true"><span>08</span>Lost Sales <small>SPEC</small></span>
+        </nav>
+
+        <div class="sidebar-note">
+          <span class="status-dot"></span>
+          <div><strong>Historical prototype</strong><small>May - July 2026</small></div>
+        </div>
+      </aside>
+
+      <main class="main-content" id="overview">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">SALES MANAGEMENT COMMAND CENTER</p>
+            <h1>Коммерческий результат</h1>
+          </div>
+          <div class="filters" aria-label="Глобальные фильтры">
+            <label>
+              <span>Период</span>
+              <select id="periodFilter">
+                <option value="2026-07">Июль 2026</option>
+                <option value="2026-06">Июнь 2026</option>
+                <option value="2026-05">Май 2026</option>
+              </select>
+            </label>
+            <label>
+              <span>Менеджер</span>
+              <select id="managerFilter"><option value="all">Все менеджеры</option></select>
+            </label>
+          </div>
+        </header>
+
+        <section class="data-banner" id="dataBanner" aria-live="polite">
+          <div class="banner-kicker">DATA CONFIDENCE</div>
+          <p id="dataNote"></p>
+          <button class="text-button" id="openDataPolicy">Что ограничено</button>
+        </section>
+
+        <section class="outcome-grid" aria-label="Итог и темп">
+          <article class="panel outcome-card">
+            <div class="panel-heading">
+              <div><span class="panel-index">01</span><h2>Outcome & Pace</h2></div>
+              <span class="state-chip" id="targetState">TARGET NEEDS CONFIRMATION</span>
+            </div>
+            <div class="outcome-content">
+              <div>
+                <p class="metric-label" id="primaryMetricLabel">Gross profit · minimum</p>
+                <div class="metric-main"><span id="grossProfit">$13,144</span><small id="attainment">131%</small></div>
+                <div class="target-track" aria-label="Выполнение плана"><span id="targetProgress"></span></div>
+                <div class="target-caption"><span id="targetCaption">Target $10,000*</span><strong id="gapCaption">+$3,144</strong></div>
+              </div>
+              <dl class="compact-metrics">
+                <div><dt>Booking value</dt><dd id="bookingValue">$206,271</dd></div>
+                <div><dt>Margin</dt><dd id="margin">≥ 6.37%</dd></div>
+                <div><dt>Bookings</dt><dd id="bookings">52</dd></div>
+                <div><dt>Travellers</dt><dd id="travellers">163</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <article class="panel forecast-card" id="forecast">
+            <div class="panel-heading">
+              <div><span class="panel-index">02</span><h2>Forecast</h2></div>
+              <span class="state-chip muted">DATA REQUIRED</span>
+            </div>
+            <div class="empty-state">
+              <div class="empty-symbol" aria-hidden="true">↗</div>
+              <strong>Прогноз пока нельзя посчитать честно</strong>
+              <p>Нет daily GP history, open pipeline и forecast snapshots.</p>
+              <button class="text-button" id="openForecastRequirements">Открыть требования к данным</button>
+            </div>
+          </article>
+
+          <article class="panel exposure-card">
+            <div class="panel-heading">
+              <div><span class="panel-index">03</span><h2>Cash Exposure</h2></div>
+            </div>
+            <div class="exposure-line"><span>Customer outstanding</span><strong id="customerOutstanding">$8,820</strong></div>
+            <div class="exposure-line"><span>Supplier outstanding</span><strong id="supplierOutstanding">$13,062</strong></div>
+            <p class="microcopy">Balances as reconstructed from confirmed bookings.</p>
+          </article>
+        </section>
+
+        <section class="diagnostic-grid">
+          <article class="panel attention-panel" id="attention">
+            <div class="panel-heading large">
+              <div>
+                <span class="panel-index">04</span>
+                <div><h2>Attention Required</h2><p>Что требует вмешательства сейчас</p></div>
+              </div>
+              <div class="attention-count"><strong id="criticalCount">1</strong><span>critical</span><strong id="highCount">5</strong><span>high</span></div>
+            </div>
+            <div class="attention-list" id="attentionList"></div>
+          </article>
+
+          <article class="panel funnel-panel" id="funnel">
+            <div class="panel-heading large">
+              <div><span class="panel-index">05</span><div><h2>Funnel Health</h2><p>Текущий Excel surrogate</p></div></div>
+              <span class="state-chip warning">NOT COHORT-SAFE</span>
+            </div>
+            <div id="funnelContent"></div>
+          </article>
+        </section>
+
+        <section class="panel team-panel" id="team">
+          <div class="panel-heading large">
+            <div><span class="panel-index">06</span><div><h2>Team Health</h2><p>Result доступен; Efficiency и Discipline ждут lead events</p></div></div>
+            <span class="state-chip muted">NO LEADERBOARD SCORE</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Manager</th><th>Result · GP</th><th>Bookings</th><th>Margin</th><th>Efficiency</th><th>Discipline</th><th>Main deviation</th></tr></thead>
+              <tbody id="teamTable"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel drivers-panel" id="drivers">
+          <div class="panel-heading large">
+            <div><span class="panel-index">07</span><div><h2>Business Drivers</h2><p>Destination mix from confirmed bookings</p></div></div>
+            <span class="state-chip warning">TAXONOMY NOT NORMALIZED</span>
+          </div>
+          <div class="drivers-list" id="driversList"></div>
+        </section>
+
+        <footer>
+          <span>Turon Tour · Sales Command Center v0.1</span>
+          <span>Source facts + explicit assumptions · No customer PII</span>
+        </footer>
+      </main>
+    </div>
+
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <aside class="detail-drawer" id="detailDrawer" aria-hidden="true" aria-labelledby="drawerTitle">
+      <button class="drawer-close" id="closeDrawer" aria-label="Закрыть">×</button>
+      <p class="eyebrow" id="drawerSeverity">ISSUE DETAIL</p>
+      <h2 id="drawerTitle">Issue</h2>
+      <dl class="drawer-facts">
+        <div><dt>Objects</dt><dd id="drawerObjects"></dd></div>
+        <div><dt>Economic context</dt><dd id="drawerImpact"></dd></div>
+      </dl>
+      <section><h3>Evidence</h3><p id="drawerEvidence"></p></section>
+      <section><h3>Recommended action</h3><p id="drawerAction"></p></section>
+      <p class="drawer-note">В production отсюда открывается segment -> manager -> lead/booking timeline.</p>
+    </aside>
+
+    <dialog id="dataDialog">
+      <button class="dialog-close" id="closeDataPolicy" aria-label="Закрыть">×</button>
+      <p class="eyebrow">DATA POLICY</p>
+      <h2>Почему некоторые цифры не показаны</h2>
+      <p>Прототип не маскирует отсутствующие события под нули. Forecast, manager efficiency, SLA и cohort conversion требуют lead IDs, stage history, activities и snapshots.</p>
+      <ul>
+        <li>July GP/Margin показаны как минимум из-за missing costs.</li>
+        <li>Meeting остается activity, а не funnel stage.</li>
+        <li>Customer prepayment without booking value не считается confirmed booking.</li>
+        <li>Source files and customer names are not included in this repository.</li>
+      </ul>
+    </dialog>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
