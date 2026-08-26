@@ -6,13 +6,13 @@ const state = {
 
 const $ = (selector) => document.querySelector(selector);
 
-const money = new Intl.NumberFormat("en-US", {
+const money = new Intl.NumberFormat("ru-RU", {
   style: "currency",
   currency: "USD",
   maximumFractionDigits: 0,
 });
 
-const moneyOne = new Intl.NumberFormat("en-US", {
+const moneyOne = new Intl.NumberFormat("ru-RU", {
   style: "currency",
   currency: "USD",
   minimumFractionDigits: 1,
@@ -62,7 +62,7 @@ function renderSummary() {
   const isMinimum = !manager && period.profitIsMinimum;
 
   $("#grossProfit").textContent = `${isMinimum ? "≥ " : ""}${formatMoney(actual)}`;
-  $("#primaryMetricLabel").textContent = `Gross profit${isMinimum ? " · minimum" : ""}${manager ? ` · ${manager.name}` : ""}`;
+  $("#primaryMetricLabel").textContent = `Валовая прибыль${isMinimum ? " · минимум" : ""}${manager ? ` · ${manager.name}` : ""}`;
   $("#bookingValue").textContent = formatMoney(view.bookingValue);
   $("#bookings").textContent = view.bookings.toLocaleString("ru-RU");
   $("#travellers").textContent = view.travellers.toLocaleString("ru-RU");
@@ -73,35 +73,39 @@ function renderSummary() {
     const gap = actual - period.target;
     $("#attainment").textContent = `${isMinimum ? "≥ " : ""}${formatPercent(attainment, 0)}`;
     $("#targetProgress").style.width = `${Math.min(attainment * 100, 100)}%`;
-    $("#targetCaption").textContent = `Target ${formatMoney(period.target)}*`;
+    $("#targetCaption").textContent = `План ${formatMoney(period.target)}*`;
     $("#gapCaption").textContent = `${gap >= 0 ? "+" : ""}${formatMoney(gap)}`;
     $("#gapCaption").style.color = gap >= 0 ? "var(--success)" : "var(--danger)";
-    $("#targetState").textContent = "TARGET NEEDS CONFIRMATION";
+    $("#targetState").textContent = "ПЛАН НУЖНО ПОДТВЕРДИТЬ";
     $("#targetState").className = "state-chip";
   } else {
-    $("#attainment").textContent = "TARGET N/A";
+    $("#attainment").textContent = "ПЛАНА НЕТ";
     $("#targetProgress").style.width = "0%";
-    $("#targetCaption").textContent = manager ? "Manager target not configured" : "Target not configured";
+    $("#targetCaption").textContent = manager ? "План менеджера не задан" : "План не задан";
     $("#gapCaption").textContent = "—";
     $("#gapCaption").style.color = "var(--muted)";
-    $("#targetState").textContent = "NO GOVERNED TARGET";
+    $("#targetState").textContent = "УТВЕРЖДЁННОГО ПЛАНА НЕТ";
     $("#targetState").className = "state-chip muted";
   }
 
   $("#customerOutstanding").textContent = manager ? "—" : formatMoney(period.customerOutstanding);
   $("#supplierOutstanding").textContent = manager ? "—" : formatMoney(period.supplierOutstanding);
 
-  const confidence = period.dataConfidence.toUpperCase();
-  $(".banner-kicker").textContent = `DATA CONFIDENCE · ${confidence}`;
+  const confidenceLabels = { low: "НИЗКОЕ", medium: "СРЕДНЕЕ", high: "ВЫСОКОЕ" };
+  const confidence = confidenceLabels[period.dataConfidence] ?? period.dataConfidence.toUpperCase();
+  $(".banner-kicker").textContent = `ДОВЕРИЕ К ДАННЫМ · ${confidence}`;
   $("#dataNote").textContent = period.dataNote;
 }
+
+const severityLabels = { critical: "КРИТИЧНО", high: "ВАЖНО", medium: "СРЕДНЕ" };
+const typeLabels = { data: "данные", payment: "платежи", model: "модель", economics: "экономика", funnel: "воронка" };
 
 function alertRow(alert) {
   return `
     <button class="attention-row" type="button" data-alert-id="${alert.id}">
-      <span class="severity ${alert.severity}">${alert.severity.toUpperCase()}</span>
+      <span class="severity ${alert.severity}">${severityLabels[alert.severity] ?? alert.severity.toUpperCase()}</span>
       <span class="attention-title"><strong>${alert.title}</strong><small>${alert.objects}</small></span>
-      <span class="attention-impact"><strong>${alert.impact}</strong><small>${alert.type}</small></span>
+      <span class="attention-impact"><strong>${alert.impact}</strong><small>${typeLabels[alert.type] ?? alert.type}</small></span>
       <span class="attention-arrow">›</span>
     </button>`;
 }
@@ -118,9 +122,9 @@ function funnelRow(label, actual, plan, denominatorLabel) {
   const delta = actual - plan;
   return `
     <div class="funnel-row">
-      <div class="funnel-row-header"><span>${label}</span><strong class="${delta < 0 ? "negative" : ""}">${formatPercent(actual, 1)} · ${delta >= 0 ? "+" : ""}${(delta * 100).toFixed(1)} pp</strong></div>
+      <div class="funnel-row-header"><span>${label}</span><strong class="${delta < 0 ? "negative" : ""}">${formatPercent(actual, 1)} · ${delta >= 0 ? "+" : ""}${(delta * 100).toFixed(1).replace(".", ",")} п. п.</strong></div>
       <div class="funnel-track"><span style="width:${Math.min(actual * 100, 100)}%"></span></div>
-      <div class="funnel-meta"><span>Plan ${formatPercent(plan, 1)}</span><span>${denominatorLabel}</span></div>
+      <div class="funnel-meta"><span>План ${formatPercent(plan, 1)}</span><span>${denominatorLabel}</span></div>
     </div>`;
 }
 
@@ -130,8 +134,8 @@ function renderFunnel() {
     $("#funnelContent").innerHTML = `
       <div class="empty-state">
         <div class="empty-symbol">∅</div>
-        <strong>Funnel events недоступны</strong>
-        <p>${state.manager !== "all" ? "Нет manager-level lead assignment." : "В этом периоде нет lead-stage snapshot."}</p>
+        <strong>События воронки недоступны</strong>
+        <p>${state.manager !== "all" ? "Нет привязки лидов к менеджеру." : "В этом периоде нет снимка этапов лидов."}</p>
       </div>`;
     return;
   }
@@ -141,9 +145,9 @@ function renderFunnel() {
   const leadToSale = snapshot.sales / snapshot.leads;
   const leadToSalePlan = snapshot.plan.sales / snapshot.plan.leads;
   $("#funnelContent").innerHTML =
-    funnelRow("Lead → Qualified", qualification, qualificationPlan, `${snapshot.qualified} / ${snapshot.leads}`) +
-    funnelRow("Lead → Sale · surrogate", leadToSale, leadToSalePlan, `${snapshot.sales} / ${snapshot.leads}`) +
-    `<div class="funnel-warning">Snapshot populated through ${snapshot.throughDate}. Sales and leads are not linked by identity. Meeting (${snapshot.meetings}) is an activity and is excluded from canonical stages.</div>`;
+    funnelRow("Лид → Квалифицирован", qualification, qualificationPlan, `${snapshot.qualified} / ${snapshot.leads}`) +
+    funnelRow("Лид → Продажа · приближённо", leadToSale, leadToSalePlan, `${snapshot.sales} / ${snapshot.leads}`) +
+    `<div class="funnel-warning">Данные заполнены по ${new Date(snapshot.throughDate).toLocaleDateString("ru-RU")}. Продажи и лиды не связаны единым идентификатором. Встреча (${snapshot.meetings}) считается активностью и не входит в основные этапы.</div>`;
 }
 
 function renderTeam() {
@@ -151,15 +155,15 @@ function renderTeam() {
   const rows = period.team.map((manager) => {
     const margin = manager.grossProfit / manager.bookingValue;
     const highlighted = state.manager === manager.id;
-    const deviation = manager.dataIssue ? "Profit attribution / cost data" : "Lead mix and discipline unavailable";
+    const deviation = manager.dataIssue ? "Распределение прибыли и себестоимость" : "Нет данных о лидах и дисциплине";
     return `
       <tr${highlighted ? ' class="selected-row"' : ""}>
         <td><strong>${manager.name}</strong></td>
         <td>${formatMoney(manager.grossProfit)}</td>
         <td>${manager.bookings}</td>
         <td>${formatPercent(margin, 2)}</td>
-        <td class="na">Need lead cohorts</td>
-        <td class="na">Need activities</td>
+        <td class="na">Нужны когорты лидов</td>
+        <td class="na">Нужны активности</td>
         <td><span class="status-cell ${manager.dataIssue ? "issue" : ""}">${deviation}</span></td>
       </tr>`;
   });
@@ -172,7 +176,7 @@ function renderDrivers() {
     <div class="driver">
       <span title="${destination.name}">${destination.name}</span>
       <strong>${formatMoney(destination.grossProfit)}</strong>
-      <small>${destination.bookings} bookings · ${formatMoney(destination.bookingValue)} value</small>
+      <small>${destination.bookings} бронирований · сумма ${formatMoney(destination.bookingValue)}</small>
     </div>`).join("");
 }
 
@@ -187,7 +191,7 @@ function findAlert(alertId) {
 function openDrawer(alertId) {
   const alert = findAlert(alertId);
   if (!alert) return;
-  $("#drawerSeverity").textContent = `${alert.severity.toUpperCase()} · ${alert.type.toUpperCase()}`;
+  $("#drawerSeverity").textContent = `${severityLabels[alert.severity] ?? alert.severity.toUpperCase()} · ${(typeLabels[alert.type] ?? alert.type).toUpperCase()}`;
   $("#drawerSeverity").style.color = alert.severity === "critical" ? "var(--danger)" : "var(--warning)";
   $("#drawerTitle").textContent = alert.title;
   $("#drawerObjects").textContent = alert.objects;
@@ -260,9 +264,9 @@ async function init() {
   } catch (error) {
     document.body.innerHTML = `
       <main class="load-error">
-        <p class="eyebrow">DATA LOAD ERROR</p>
-        <h1>Не удалось открыть dashboard data</h1>
-        <p>Запустите проект через локальный HTTP server. ${String(error)}</p>
+        <p class="eyebrow">ОШИБКА ЗАГРУЗКИ ДАННЫХ</p>
+        <h1>Не удалось загрузить данные дашборда</h1>
+        <p>Запустите проект через локальный HTTP-сервер. ${String(error)}</p>
       </main>`;
   }
 }
