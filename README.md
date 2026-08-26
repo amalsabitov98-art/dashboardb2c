@@ -31,9 +31,14 @@ python -m http.server 8080
 
 ## Публикация
 
-Сайт статический и разворачивается на GitHub Pages воркфлоу
-`.github/workflows/pages.yml`. Чтобы деплой заработал, в настройках репозитория
-нужно один раз выбрать **Settings -> Pages -> Source: GitHub Actions**.
+GitHub Pages в этом репозитории раздаёт корень ветки `main`, поэтому отдельный
+воркфлоу не нужен: страницы уходят в прод сразу после слияния в `main`.
+
+- финансовый обзор - `https://amalsabitov98-art.github.io/dashboardb2c/`
+- воронка продаж - `https://amalsabitov98-art.github.io/dashboardb2c/funnel.html`
+
+Файл `.nojekyll` отключает обработку Jekyll, чтобы служебные каталоги отдавались
+как есть.
 
 ## Пересборка датасета воронки
 
