@@ -1,8 +1,8 @@
 {
   "meta": {
-    "title": "Turon Tour Sales Command Center",
+    "title": "Центр управления продажами Turon Tour",
     "currency": "USD",
-    "source": "Reconciled aggregates from May-July 2026 Excel files",
+    "source": "Сверенные агрегаты из Excel-файлов за май–июль 2026 года",
     "contains_pii": false,
     "last_source_period": "2026-07",
     "data_status": "historical"
@@ -21,7 +21,7 @@
       "target": null,
       "profitIsMinimum": false,
       "dataConfidence": "medium",
-      "dataNote": "Две себестоимости были текстом с запятой и не попадали в Excel SUM. В прототипе они восстановлены как числа.",
+      "dataNote": "Две себестоимости были текстом с запятой и не попадали в сумму Excel. В прототипе они восстановлены как числа.",
       "team": [
         {"id":"sarvinoz","name":"Сарвиноз","bookings":10,"travellers":38,"bookingValue":62747,"grossProfit":4625},
         {"id":"aziza","name":"Азиза","bookings":7,"travellers":29,"bookingValue":34590,"grossProfit":1494},
@@ -36,9 +36,9 @@
         {"name":"Трабзон + Батуми","bookings":7,"bookingValue":12875,"grossProfit":640}
       ],
       "alerts": [
-        {"id":"may-text-cost","severity":"high","type":"data","title":"Себестоимость сохранена как текст","objects":"2 booking rows","impact":"$9,669.20 не входили в Excel SUM","evidence":"Значения 4548,5 и 5120,7 имели текстовый тип.","action":"Привести monetary fields к decimal и запретить текстовый ввод."},
-        {"id":"may-supplier","severity":"high","type":"payment","title":"Supplier outstanding","objects":"Monthly aggregate","impact":"$4,597 net","evidence":"Confirmed direct cost minus supplier payments.","action":"Развернуть до booking-level payable и due dates."},
-        {"id":"may-history","severity":"high","type":"model","title":"Нет stage history","objects":"All leads","impact":"Conversion не может быть cohort-safe","evidence":"Есть только агрегаты периода без lead IDs.","action":"Начать запись LeadStageEvent."}
+        {"id":"may-text-cost","severity":"high","type":"data","title":"Себестоимость сохранена как текст","objects":"2 строки бронирований","impact":"$9 669,20 не входили в сумму Excel","evidence":"Значения 4548,5 и 5120,7 имели текстовый тип.","action":"Привести денежные поля к числовому формату и запретить текстовый ввод."},
+        {"id":"may-supplier","severity":"high","type":"payment","title":"Задолженность поставщикам","objects":"Агрегат за месяц","impact":"$4 597 чистыми","evidence":"Подтверждённая себестоимость минус платежи поставщикам.","action":"Развернуть до задолженности по каждому бронированию и добавить сроки оплаты."},
+        {"id":"may-history","severity":"high","type":"model","title":"Нет истории этапов","objects":"Все лиды","impact":"Нельзя корректно считать когортную конверсию","evidence":"Есть только агрегаты периода без идентификаторов лидов.","action":"Начать запись истории переходов лида по этапам."}
       ]
     },
     "2026-06": {
@@ -54,7 +54,7 @@
       "target": null,
       "profitIsMinimum": false,
       "dataConfidence": "medium",
-      "dataNote": "Booking economics mostly reconcile, but payment history, source attribution and lead linkage are absent.",
+      "dataNote": "Экономика бронирований в основном сходится, но нет истории платежей, атрибуции источников и связи с лидами.",
       "team": [
         {"id":"sarvinoz","name":"Сарвиноз","bookings":12,"travellers":34,"bookingValue":34650,"grossProfit":2713},
         {"id":"muslimjon","name":"Муслимжон","bookings":8,"travellers":26,"bookingValue":30555,"grossProfit":1482},
@@ -69,9 +69,9 @@
         {"name":"Таиланд","bookings":3,"bookingValue":8450,"grossProfit":309}
       ],
       "alerts": [
-        {"id":"june-margin","severity":"medium","type":"economics","title":"Margin ниже мая","objects":"27 bookings","impact":"5.77%, -0.61 pp MoM","evidence":"GP / Booking Value for confirmed June bookings.","action":"Развернуть по product/destination/manager после нормализации taxonomy."},
-        {"id":"june-supplier","severity":"high","type":"payment","title":"Supplier outstanding вырос","objects":"Monthly aggregate","impact":"$9,945.10 net","evidence":"Confirmed direct cost minus supplier payments.","action":"Добавить supplier payment events и due dates."},
-        {"id":"june-source","severity":"high","type":"model","title":"Источник лида отсутствует","objects":"27 bookings","impact":"GP/Lead и source conversion недоступны","evidence":"Booking report не содержит source/campaign.","action":"Связать Booking -> Lead -> Source."}
+        {"id":"june-margin","severity":"medium","type":"economics","title":"Маржинальность ниже мая","objects":"27 бронирований","impact":"5,77%, −0,61 п. п. за месяц","evidence":"Валовая прибыль к сумме подтверждённых июньских бронирований.","action":"Развернуть по продуктам, направлениям и менеджерам после нормализации справочника."},
+        {"id":"june-supplier","severity":"high","type":"payment","title":"Долг поставщикам вырос","objects":"Агрегат за месяц","impact":"$9 945,10 чистыми","evidence":"Подтверждённая себестоимость минус платежи поставщикам.","action":"Добавить события платежей поставщикам и сроки оплаты."},
+        {"id":"june-source","severity":"high","type":"model","title":"Источник лида отсутствует","objects":"27 бронирований","impact":"Прибыль на лид и конверсия источников недоступны","evidence":"Отчёт по бронированиям не содержит источник и кампанию.","action":"Связать бронирование с лидом и источником."}
       ]
     },
     "2026-07": {
@@ -89,9 +89,9 @@
       "targetStatus": "needs_business_confirmation",
       "profitIsMinimum": true,
       "dataConfidence": "low",
-      "dataNote": "GP и Margin являются минимумом: две продажи на $6,700 без себестоимости, еще одна продажа без GP. Target $10,000 восстановлен из формулы 40 x 250 и требует подтверждения.",
+      "dataNote": "Валовая прибыль и маржинальность являются минимумом: у двух продаж на $6 700 нет себестоимости, ещё у одной продажи нет валовой прибыли. План $10 000 восстановлен из формулы 40 × 250 и требует подтверждения.",
       "funnelSnapshot": {
-        "label": "Partial July monitoring snapshot",
+        "label": "Частичный снимок мониторинга за июль",
         "leads": 123,
         "qualified": 27,
         "meetings": 32,
@@ -113,16 +113,16 @@
         {"name":"Шарм","bookings":10,"bookingValue":38330,"grossProfit":2708},
         {"name":"Вьетнам","bookings":3,"bookingValue":27030,"grossProfit":2117},
         {"name":"Турция","bookings":7,"bookingValue":20215,"grossProfit":1219},
-        {"name":"Батуми + Ризе (2 aliases)","bookings":10,"bookingValue":22985,"grossProfit":1180}
+        {"name":"Батуми + Ризе (2 варианта названия)","bookings":10,"bookingValue":22985,"grossProfit":1180}
       ],
       "alerts": [
-        {"id":"july-profit","severity":"critical","type":"economics","title":"Profitability incomplete","objects":"3 confirmed bookings","impact":"$9,670 booking value affected","evidence":"2 bookings on $6,700 lack direct cost; 1 booking on $2,970 lacks GP.","action":"Complete cost/GP before financial close."},
-        {"id":"july-customer","severity":"high","type":"payment","title":"Customer outstanding","objects":"4 confirmed bookings","impact":"$8,820","evidence":"Positive booking-level balance after excluding incomplete pre-booking record.","action":"Assign payment follow-ups and due dates."},
-        {"id":"july-supplier","severity":"high","type":"payment","title":"Supplier outstanding","objects":"6 positive unpaid balances","impact":"$13,062 net","evidence":"Gross unpaid $13,258 less a $196 supplier credit/overpayment.","action":"Reconcile supplier ledger and payment deadlines."},
-        {"id":"july-qualified","severity":"high","type":"funnel","title":"Qualification below plan","objects":"123 leads in partial snapshot","impact":"22.0% vs 45.0% (-23.0 pp)","evidence":"27 qualified / 123 leads through the populated monitoring dates.","action":"Confirm qualified definition, then inspect source mix."},
-        {"id":"july-adjustment","severity":"high","type":"data","title":"Hidden manual adjustment","objects":"Manager profit formula","impact":"+150 without reason","evidence":"A July manager formula contains a literal +150.","action":"Replace with approved ManualAdjustment event."},
-        {"id":"july-cohort","severity":"high","type":"model","title":"Funnel is not cohort-safe","objects":"All leads","impact":"Historical conversion unreliable","evidence":"No stable lead IDs or stage-entry history; meetings are activities.","action":"Start LeadStageEvent and Activity capture."},
-        {"id":"july-incomplete","severity":"medium","type":"data","title":"Pre-booking deposit is mixed with bookings","objects":"1 record / 4 travellers","impact":"$1,200 payment creates negative outstanding","evidence":"Booking value and cost are empty while customer paid is populated.","action":"Model deposit/payment event before confirmed Booking."}
+        {"id":"july-profit","severity":"critical","type":"economics","title":"Прибыльность рассчитана не полностью","objects":"3 подтверждённых бронирования","impact":"Затронуты продажи на $9 670","evidence":"У двух бронирований на $6 700 нет себестоимости; у одного на $2 970 нет валовой прибыли.","action":"Заполнить себестоимость и прибыль до финансового закрытия."},
+        {"id":"july-customer","severity":"high","type":"payment","title":"Задолженность клиентов","objects":"4 подтверждённых бронирования","impact":"$8 820","evidence":"Положительный остаток по бронированиям после исключения незавершённой предварительной записи.","action":"Назначить ответственных за оплату и сроки погашения."},
+        {"id":"july-supplier","severity":"high","type":"payment","title":"Задолженность поставщикам","objects":"6 положительных неоплаченных остатков","impact":"$13 062 чистыми","evidence":"Общий долг $13 258 за вычетом кредита или переплаты поставщику на $196.","action":"Сверить реестр поставщиков и сроки платежей."},
+        {"id":"july-qualified","severity":"high","type":"funnel","title":"Квалификация ниже плана","objects":"123 лида в частичном снимке","impact":"22,0% против 45,0% (−23,0 п. п.)","evidence":"27 квалифицированных лидов из 123 за заполненные даты мониторинга.","action":"Подтвердить определение квалифицированного лида, затем проверить структуру источников."},
+        {"id":"july-adjustment","severity":"high","type":"data","title":"Скрытая ручная корректировка","objects":"Формула прибыли менеджера","impact":"+150 без пояснения","evidence":"В июльской формуле менеджера есть буквальная прибавка 150.","action":"Заменить её утверждённым событием ручной корректировки."},
+        {"id":"july-cohort","severity":"high","type":"model","title":"Воронка не поддерживает когортный учёт","objects":"Все лиды","impact":"Историческая конверсия ненадёжна","evidence":"Нет стабильных идентификаторов лидов и истории входа на этапы; встречи являются активностями.","action":"Начать фиксировать переходы лидов по этапам и активности."},
+        {"id":"july-incomplete","severity":"medium","type":"data","title":"Предоплата до бронирования смешана с продажами","objects":"1 запись / 4 туриста","impact":"Платёж $1 200 создаёт отрицательный остаток","evidence":"Стоимость бронирования и себестоимость пусты, хотя оплата клиента заполнена.","action":"Учитывать депозит отдельным событием до подтверждения бронирования."}
       ]
     }
   }
