@@ -190,6 +190,7 @@ def read_bookings(path: Path):
                 quality.append(
                     {
                         "period": period["id"],
+                        "manager": mid,
                         "severity": "high",
                         "title": "Себестоимость сохранена текстом",
                         "detail": f"{client}: значение «{cost_raw}» не суммируется в Excel.",
@@ -199,6 +200,7 @@ def read_bookings(path: Path):
                 quality.append(
                     {
                         "period": period["id"],
+                        "manager": mid,
                         "severity": "medium",
                         "title": "Не заполнена прибыль",
                         "detail": f"{client}: продажа на ${value:,.0f} без чистой прибыли.".replace(",", " "),
@@ -305,8 +307,14 @@ def build_leads(bookings, rng):
         for i in range(total - len(won)):
             stage = weighted_choice(rng, OPEN_MIX)
             created = period["start"] + timedelta(days=rng.randrange(period["days"]))
-            visited = stage in {"office"} or (stage in {"rework", "lost"} and rng.random() < profile["office_share"] * 0.5)
-            if stage == "no_answer" or (stage == "lost" and rng.random() < profile["no_answer"]):
+            # Лид считается дошедшим до офиса, даже если потом откатился назад
+            # или был потерян: воронка меряется достижением этапа, а не текущим
+            # положением карточки.
+            visited = stage == "office" or (
+                stage in {"in_progress", "rework", "lost"}
+                and rng.random() < profile["office_share"] * 0.55
+            )
+            if stage in {"new", "no_answer"} or (stage == "lost" and rng.random() < profile["no_answer"]):
                 first_response = None
             else:
                 first_response = rng.choice([5, 9, 14, 22, 35, 55, 90, 150, 260])
