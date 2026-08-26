@@ -1,0 +1,13 @@
+# Source files may contain customer personal data.
+upload/
+analysis/
+*.xlsx
+*.xls
+*.pdf
+
+# Local tooling
+.DS_Store
+Thumbs.db
+node_modules/
+dist/
+
