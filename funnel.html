@@ -3,240 +3,61 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Воронка B2C-продаж Turon Tour: экран РОПа и рабочее место менеджера." />
+    <meta name="description" content="Воронка B2C-продаж Turon Tour." />
     <title>Воронка продаж — Turon Tour</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23071018'/%3E%3Cpath d='M6 8h20l-7 9v7l-6 3v-10z' fill='%2354d8d0'/%3E%3C/svg%3E" />
-    <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="funnel.css" />
   </head>
   <body>
-    <div class="app-shell">
-      <aside class="sidebar" aria-label="Основная навигация">
-        <a class="brand" href="./" aria-label="Turon Tour">
-          <span class="brand-mark" aria-hidden="true">TT</span>
-          <span><strong>Turon Tour</strong><small>ВОРОНКА B2C-ПРОДАЖ</small></span>
-        </a>
-
-        <nav class="primary-nav" id="sectionNav">
-          <a class="nav-item active" href="#funnel"><span>01</span>Воронка</a>
-          <a class="nav-item" href="#pipeline"><span>02</span>Сейчас в работе</a>
-          <a class="nav-item" href="#queue" data-role="manager"><span>03</span>Очередь на сегодня</a>
-          <a class="nav-item" href="#team" data-role="rop"><span>03</span>Команда</a>
-          <a class="nav-item" href="#losses"><span>04</span>Потери и источники</a>
-          <a class="nav-item" href="#payroll"><span>05</span>Таргет и комиссия</a>
-          <a class="nav-item" href="#quality"><span>06</span>Качество данных</a>
-          <a class="nav-item" href="./"><span>—</span>Финансовый обзор</a>
-        </nav>
-
-        <div class="sidebar-note">
-          <span class="status-dot"></span>
-          <div><strong id="navRoleLabel">Экран РОПа</strong><small id="navPeriodLabel">Июль 2026</small></div>
+    <div class="page">
+      <header class="head">
+        <div>
+          <p class="eyebrow">TURON TOUR · B2C</p>
+          <h1>Воронка продаж</h1>
         </div>
-      </aside>
-
-      <main class="main-content">
-        <header class="topbar">
-          <div>
-            <p class="eyebrow" id="pageEyebrow">ВОРОНКА ПРОДАЖ</p>
-            <h1 id="pageTitle">Где теряются сделки</h1>
-          </div>
-          <div class="filters" aria-label="Фильтры">
-            <label>
-              <span>Роль</span>
-              <select id="roleFilter">
-                <option value="rop">РОП — вся команда</option>
-                <option value="manager">Менеджер — мой экран</option>
-              </select>
-            </label>
-            <label>
-              <span>Период</span>
-              <select id="periodFilter"></select>
-            </label>
-            <label id="managerFilterWrap">
-              <span>Менеджер</span>
-              <select id="managerFilter"></select>
-            </label>
-          </div>
-        </header>
-
-        <section class="data-banner" aria-live="polite">
-          <div class="banner-kicker">ИСТОЧНИК ДАННЫХ</div>
-          <p id="dataNote"></p>
-          <button class="text-button" id="openDataPolicy">Что факт, что модель</button>
-        </section>
-
-        <!-- KPI -->
-        <section class="kpi-row" id="kpiRow" aria-label="Ключевые показатели"></section>
-
-        <!-- Воронка -->
-        <section class="panel funnel-panel" id="funnel">
-          <div class="panel-heading large">
-            <div>
-              <span class="panel-index">01</span>
-              <div>
-                <h2 id="funnelTitle">Воронка периода</h2>
-                <p>Сколько лидов дошло до этапа и сколько денег утекло на переходе</p>
-              </div>
-            </div>
-            <button class="text-button" data-table-toggle="funnelTable">Таблицей</button>
-          </div>
-          <div id="funnelChart" class="funnel-chart"></div>
-          <div class="table-wrap is-hidden" id="funnelTable"></div>
-        </section>
-
-        <div class="split-grid">
-          <!-- Текущий пайплайн -->
-          <section class="panel" id="pipeline">
-            <div class="panel-heading">
-              <div>
-                <span class="panel-index">02</span>
-                <div>
-                  <h2>Сейчас на этапах</h2>
-                  <p>Открытые карточки на конец периода</p>
-                </div>
-              </div>
-            </div>
-            <div id="pipelineList" class="stage-list"></div>
-          </section>
-
-          <!-- Скорость и SLA -->
-          <section class="panel" id="speed">
-            <div class="panel-heading">
-              <div>
-                <span class="panel-index">02b</span>
-                <div>
-                  <h2>Скорость реакции</h2>
-                  <p>Время до первого ответа решает конверсию сильнее скрипта</p>
-                </div>
-              </div>
-            </div>
-            <div id="slaBlock" class="sla-block"></div>
-          </section>
+        <div class="filters">
+          <label>
+            <span>Период</span>
+            <select id="periodFilter"></select>
+          </label>
+          <label>
+            <span>Менеджер</span>
+            <select id="managerFilter"></select>
+          </label>
         </div>
+      </header>
 
-        <!-- Очередь менеджера -->
-        <section class="panel" id="queue" data-role="manager">
-          <div class="panel-heading large">
-            <div>
-              <span class="panel-index">03</span>
-              <div>
-                <h2>Очередь на сегодня</h2>
-                <p>Отсортировано по деньгам и по тому, сколько мы уже молчим</p>
-              </div>
-            </div>
-            <span class="state-chip" id="queueCount"></span>
-          </div>
-          <div class="table-wrap"><table class="queue-table" id="queueTable"></table></div>
+      <section class="kpi-row" id="kpiRow" aria-label="Ключевые показатели"></section>
+
+      <div class="columns">
+        <section class="card">
+          <h2>Воронка</h2>
+          <p class="card-note" id="funnelNote"></p>
+          <div id="funnelChart"></div>
         </section>
 
-        <!-- Команда -->
-        <section class="panel" id="team" data-role="rop">
-          <div class="panel-heading large">
-            <div>
-              <span class="panel-index">03</span>
-              <div>
-                <h2>Менеджер × этап</h2>
-                <p>У кого течёт на входе, у кого на «доехать до офиса», у кого на закрытии</p>
-              </div>
-            </div>
-          </div>
-          <div class="table-wrap"><table class="matrix-table" id="teamTable"></table></div>
-          <p class="microcopy" id="teamHint"></p>
+        <section class="card">
+          <h2>Менеджеры</h2>
+          <p class="card-note">Отсортировано по конверсии</p>
+          <table id="teamTable"></table>
         </section>
+      </div>
 
-        <div class="split-grid" id="losses">
-          <!-- Причины потерь -->
-          <section class="panel">
-            <div class="panel-heading">
-              <div>
-                <span class="panel-index">04</span>
-                <div>
-                  <h2>Причины потерь</h2>
-                  <p>«Не дозвонились» — это потеря процесса, а не клиента</p>
-                </div>
-              </div>
-              <button class="text-button" data-table-toggle="lossTable">Таблицей</button>
-            </div>
-            <div id="lossChart" class="bar-chart"></div>
-            <div class="table-wrap is-hidden" id="lossTable"></div>
-          </section>
-
-          <!-- Источники -->
-          <section class="panel">
-            <div class="panel-heading">
-              <div>
-                <span class="panel-index">04b</span>
-                <div>
-                  <h2>Источники лидов</h2>
-                  <p>Объём против конверсии в продажу</p>
-                </div>
-              </div>
-              <button class="text-button" data-table-toggle="sourceTable">Таблицей</button>
-            </div>
-            <div id="sourceChart" class="bar-chart"></div>
-            <div class="table-wrap is-hidden" id="sourceTable"></div>
-          </section>
-        </div>
-
-        <!-- Таргет и комиссия -->
-        <section class="panel" id="payroll">
-          <div class="panel-heading large">
-            <div>
-              <span class="panel-index">05</span>
-              <div>
-                <h2 id="payrollTitle">Таргет и комиссия</h2>
-                <p id="payrollNote"></p>
-              </div>
-            </div>
-            <span class="state-chip muted">ФАКТ ИЗ EXCEL</span>
-          </div>
-          <div id="payrollBody"></div>
-        </section>
-
-        <!-- Качество данных -->
-        <section class="panel" id="quality">
-          <div class="panel-heading large">
-            <div>
-              <span class="panel-index">06</span>
-              <div>
-                <h2>Качество данных</h2>
-                <p>Это ломает любой отчёт, пока не починено на вводе</p>
-              </div>
-            </div>
-          </div>
-          <div id="qualityList" class="attention-list"></div>
-        </section>
-
-        <p class="microcopy footer-note">
-          Данные: месячные Excel-отчёты Turon Tour, май — июль 2026. Персональные данные клиентов в репозиторий не выгружаются.
-        </p>
-      </main>
-    </div>
-
-    <div class="drawer-backdrop is-hidden" id="policyBackdrop"></div>
-    <aside class="detail-drawer" id="policyDrawer" aria-hidden="true">
-      <button class="drawer-close" id="policyClose" aria-label="Закрыть">×</button>
-      <h2>Что факт, а что модель</h2>
-      <section>
-        <h3>Факт из Excel</h3>
-        <p id="policyFact"></p>
+      <section class="card">
+        <h2>Требует внимания</h2>
+        <p class="card-note">Сделки, которые дольше всего стоят без движения</p>
+        <table id="attentionTable"></table>
       </section>
-      <section>
-        <h3>Смоделировано</h3>
-        <p id="policyModel"></p>
-      </section>
-      <section>
-        <h3>Как это заменить настоящими данными</h3>
+
+      <footer class="foot">
         <p>
-          Каждый лид в датасете помечен полем <code>modelled</code>. Как только появится выгрузка
-          из CRM или форма ввода лидов, достаточно подменить массив <code>leads</code> в
-          <code>data/funnel.json</code> — расчёты и экраны не меняются.
+          Продажи, прибыль, направления, менеджеры и комиссия — факт из месячных Excel-отчётов
+          Turon Tour за май — июль 2026. Этапы до продажи в отчётах не фиксируются, поэтому
+          смоделированы и заменяются выгрузкой из CRM.
         </p>
-      </section>
-      <p class="drawer-note">Экран не показывает точные цифры там, где источник их не содержит.</p>
-    </aside>
-
-    <div class="chart-tooltip is-hidden" id="tooltip" role="status"></div>
+        <p><a href="./">Финансовый обзор →</a></p>
+      </footer>
+    </div>
 
     <script src="funnel.js"></script>
   </body>

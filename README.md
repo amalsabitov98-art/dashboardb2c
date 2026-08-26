@@ -11,15 +11,14 @@
 ## Что находится в репозитории
 
 - `index.html`, `styles.css`, `app.js` - интерактивный прототип первого экрана РОПа;
-- `funnel.html`, `funnel.css`, `funnel.js` - воронка продаж: экран РОПа и рабочее место менеджера;
+- `funnel.html`, `funnel.css`, `funnel.js` - воронка продаж: один экран, фильтры по периоду и менеджеру;
 - `scripts/build_funnel_dataset.py` - разбор месячных Excel-отчётов в датасет воронки;
 - `data/dashboard.json` - обезличенный демонстрационный срез, восстановленный из текущих Excel-файлов;
 - `data/funnel.json` - лиды и бронирования для экрана воронки;
 - `docs/01-source-audit.md` - аудит текущих файлов, формул и качества данных;
 - `docs/02-domain-and-data-contract.md` - canonical funnel, словарь сущностей и data contract;
 - `docs/03-kpi-alerts-forecast.md` - KPI, forecast и deterministic alerts;
-- `docs/04-dashboard-and-mvp.md` - IA, спецификация первого экрана, drill-down и MVP scope;
-- `docs/05-funnel-dashboard.md` - воронка: модель этапов, экран РОПа, экран менеджера.
+- `docs/04-dashboard-and-mvp.md` - IA, спецификация первого экрана, drill-down и MVP scope.
 
 ## Локальный запуск
 
