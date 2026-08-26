@@ -1,0 +1,129 @@
+{
+  "meta": {
+    "title": "Turon Tour Sales Command Center",
+    "currency": "USD",
+    "source": "Reconciled aggregates from May-July 2026 Excel files",
+    "contains_pii": false,
+    "last_source_period": "2026-07",
+    "data_status": "historical"
+  },
+  "periods": {
+    "2026-05": {
+      "label": "Май 2026",
+      "bookings": 26,
+      "travellers": 95,
+      "bookingValue": 127732,
+      "directCost": 119579.2,
+      "grossProfit": 8152,
+      "margin": 0.063821,
+      "customerOutstanding": 0,
+      "supplierOutstanding": 4597,
+      "target": null,
+      "profitIsMinimum": false,
+      "dataConfidence": "medium",
+      "dataNote": "Две себестоимости были текстом с запятой и не попадали в Excel SUM. В прототипе они восстановлены как числа.",
+      "team": [
+        {"id":"sarvinoz","name":"Сарвиноз","bookings":10,"travellers":38,"bookingValue":62747,"grossProfit":4625},
+        {"id":"aziza","name":"Азиза","bookings":7,"travellers":29,"bookingValue":34590,"grossProfit":1494},
+        {"id":"abdulkarim","name":"Абдулкарим","bookings":2,"travellers":13,"bookingValue":18000,"grossProfit":1379},
+        {"id":"muslimjon","name":"Муслимжон","bookings":7,"travellers":15,"bookingValue":12395,"grossProfit":654}
+      ],
+      "destinations": [
+        {"name":"Чехия","bookings":2,"bookingValue":31370,"grossProfit":1749},
+        {"name":"Шарм-эль-Шейх","bookings":5,"bookingValue":23750,"grossProfit":846},
+        {"name":"Турция","bookings":5,"bookingValue":23177,"grossProfit":1752},
+        {"name":"Вьетнам","bookings":4,"bookingValue":19510,"grossProfit":980},
+        {"name":"Трабзон + Батуми","bookings":7,"bookingValue":12875,"grossProfit":640}
+      ],
+      "alerts": [
+        {"id":"may-text-cost","severity":"high","type":"data","title":"Себестоимость сохранена как текст","objects":"2 booking rows","impact":"$9,669.20 не входили в Excel SUM","evidence":"Значения 4548,5 и 5120,7 имели текстовый тип.","action":"Привести monetary fields к decimal и запретить текстовый ввод."},
+        {"id":"may-supplier","severity":"high","type":"payment","title":"Supplier outstanding","objects":"Monthly aggregate","impact":"$4,597 net","evidence":"Confirmed direct cost minus supplier payments.","action":"Развернуть до booking-level payable и due dates."},
+        {"id":"may-history","severity":"high","type":"model","title":"Нет stage history","objects":"All leads","impact":"Conversion не может быть cohort-safe","evidence":"Есть только агрегаты периода без lead IDs.","action":"Начать запись LeadStageEvent."}
+      ]
+    },
+    "2026-06": {
+      "label": "Июнь 2026",
+      "bookings": 27,
+      "travellers": 85,
+      "bookingValue": 93949,
+      "directCost": 88502,
+      "grossProfit": 5417,
+      "margin": 0.057659,
+      "customerOutstanding": 0,
+      "supplierOutstanding": 9945.1,
+      "target": null,
+      "profitIsMinimum": false,
+      "dataConfidence": "medium",
+      "dataNote": "Booking economics mostly reconcile, but payment history, source attribution and lead linkage are absent.",
+      "team": [
+        {"id":"sarvinoz","name":"Сарвиноз","bookings":12,"travellers":34,"bookingValue":34650,"grossProfit":2713},
+        {"id":"muslimjon","name":"Муслимжон","bookings":8,"travellers":26,"bookingValue":30555,"grossProfit":1482},
+        {"id":"aziza","name":"Азиза","bookings":4,"travellers":16,"bookingValue":19124,"grossProfit":814},
+        {"id":"abdulkarim","name":"Абдулкарим","bookings":3,"travellers":9,"bookingValue":9620,"grossProfit":408}
+      ],
+      "destinations": [
+        {"name":"Вьетнам","bookings":6,"bookingValue":20820,"grossProfit":906},
+        {"name":"Батуми + Ризе","bookings":6,"bookingValue":14745,"grossProfit":710},
+        {"name":"Турция - Анталья","bookings":2,"bookingValue":11640,"grossProfit":947},
+        {"name":"Шарм-эль-Шейх","bookings":2,"bookingValue":10330,"grossProfit":664},
+        {"name":"Таиланд","bookings":3,"bookingValue":8450,"grossProfit":309}
+      ],
+      "alerts": [
+        {"id":"june-margin","severity":"medium","type":"economics","title":"Margin ниже мая","objects":"27 bookings","impact":"5.77%, -0.61 pp MoM","evidence":"GP / Booking Value for confirmed June bookings.","action":"Развернуть по product/destination/manager после нормализации taxonomy."},
+        {"id":"june-supplier","severity":"high","type":"payment","title":"Supplier outstanding вырос","objects":"Monthly aggregate","impact":"$9,945.10 net","evidence":"Confirmed direct cost minus supplier payments.","action":"Добавить supplier payment events и due dates."},
+        {"id":"june-source","severity":"high","type":"model","title":"Источник лида отсутствует","objects":"27 bookings","impact":"GP/Lead и source conversion недоступны","evidence":"Booking report не содержит source/campaign.","action":"Связать Booking -> Lead -> Source."}
+      ]
+    },
+    "2026-07": {
+      "label": "Июль 2026",
+      "bookings": 52,
+      "travellers": 163,
+      "bookingValue": 206271,
+      "directCost": 186247,
+      "grossProfit": 13144,
+      "margin": 0.063722,
+      "customerOutstanding": 8820,
+      "supplierOutstanding": 13062,
+      "target": 10000,
+      "targetMetric": "grossProfit",
+      "targetStatus": "needs_business_confirmation",
+      "profitIsMinimum": true,
+      "dataConfidence": "low",
+      "dataNote": "GP и Margin являются минимумом: две продажи на $6,700 без себестоимости, еще одна продажа без GP. Target $10,000 восстановлен из формулы 40 x 250 и требует подтверждения.",
+      "funnelSnapshot": {
+        "label": "Partial July monitoring snapshot",
+        "leads": 123,
+        "qualified": 27,
+        "meetings": 32,
+        "sales": 21,
+        "plan": {"leads":600,"qualified":270,"meetings":65,"sales":40},
+        "throughDate": "2026-07-14",
+        "cohortSafe": false
+      },
+      "team": [
+        {"id":"muslimjon","name":"Муслимжон","bookings":11,"travellers":47,"bookingValue":59437,"grossProfit":4026},
+        {"id":"sarvinoz","name":"Сарвиноз","bookings":18,"travellers":48,"bookingValue":59295,"grossProfit":3541,"dataIssue":true},
+        {"id":"aziza","name":"Азиза","bookings":12,"travellers":36,"bookingValue":47975,"grossProfit":3515},
+        {"id":"abdulkarim","name":"Абдулкарим","bookings":7,"travellers":25,"bookingValue":34500,"grossProfit":1706},
+        {"id":"shahnoza","name":"Шахноза","bookings":3,"travellers":6,"bookingValue":4094,"grossProfit":306},
+        {"id":"madina","name":"Мадина","bookings":1,"travellers":1,"bookingValue":970,"grossProfit":50}
+      ],
+      "destinations": [
+        {"name":"Турция - Анталья","bookings":6,"bookingValue":44460,"grossProfit":2160},
+        {"name":"Шарм","bookings":10,"bookingValue":38330,"grossProfit":2708},
+        {"name":"Вьетнам","bookings":3,"bookingValue":27030,"grossProfit":2117},
+        {"name":"Турция","bookings":7,"bookingValue":20215,"grossProfit":1219},
+        {"name":"Батуми + Ризе (2 aliases)","bookings":10,"bookingValue":22985,"grossProfit":1180}
+      ],
+      "alerts": [
+        {"id":"july-profit","severity":"critical","type":"economics","title":"Profitability incomplete","objects":"3 confirmed bookings","impact":"$9,670 booking value affected","evidence":"2 bookings on $6,700 lack direct cost; 1 booking on $2,970 lacks GP.","action":"Complete cost/GP before financial close."},
+        {"id":"july-customer","severity":"high","type":"payment","title":"Customer outstanding","objects":"4 confirmed bookings","impact":"$8,820","evidence":"Positive booking-level balance after excluding incomplete pre-booking record.","action":"Assign payment follow-ups and due dates."},
+        {"id":"july-supplier","severity":"high","type":"payment","title":"Supplier outstanding","objects":"6 positive unpaid balances","impact":"$13,062 net","evidence":"Gross unpaid $13,258 less a $196 supplier credit/overpayment.","action":"Reconcile supplier ledger and payment deadlines."},
+        {"id":"july-qualified","severity":"high","type":"funnel","title":"Qualification below plan","objects":"123 leads in partial snapshot","impact":"22.0% vs 45.0% (-23.0 pp)","evidence":"27 qualified / 123 leads through the populated monitoring dates.","action":"Confirm qualified definition, then inspect source mix."},
+        {"id":"july-adjustment","severity":"high","type":"data","title":"Hidden manual adjustment","objects":"Manager profit formula","impact":"+150 without reason","evidence":"A July manager formula contains a literal +150.","action":"Replace with approved ManualAdjustment event."},
+        {"id":"july-cohort","severity":"high","type":"model","title":"Funnel is not cohort-safe","objects":"All leads","impact":"Historical conversion unreliable","evidence":"No stable lead IDs or stage-entry history; meetings are activities.","action":"Start LeadStageEvent and Activity capture."},
+        {"id":"july-incomplete","severity":"medium","type":"data","title":"Pre-booking deposit is mixed with bookings","objects":"1 record / 4 travellers","impact":"$1,200 payment creates negative outstanding","evidence":"Booking value and cost are empty while customer paid is populated.","action":"Model deposit/payment event before confirmed Booking."}
+      ]
+    }
+  }
+}
