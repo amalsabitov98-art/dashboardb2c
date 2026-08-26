@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Управленческая система продаж Turon Tour: маржа, менеджеры, партнёры, реклама, деньги." />
+    <title>Система продаж — Turon Tour</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23071018'/%3E%3Cpath d='M6 8h20l-7 9v7l-6 3v-10z' fill='%2354d8d0'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="rop.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="rail">
+        <div class="brand">
+          <span class="mark">TT</span>
+          <span><strong>Turon Tour</strong><small>СИСТЕМА ПРОДАЖ</small></span>
+        </div>
+
+        <nav id="rail">
+          <button data-screen="summary" class="active"><i>01</i>Итоги</button>
+          <button data-screen="managers"><i>02</i>Менеджеры</button>
+          <button data-screen="suppliers"><i>03</i>Партнёры</button>
+          <button data-screen="destinations"><i>04</i>Направления</button>
+          <button data-screen="ads"><i>05</i>Реклама</button>
+          <button data-screen="money"><i>06</i>Деньги</button>
+          <button data-screen="quality"><i>07</i>Качество данных</button>
+        </nav>
+
+        <div class="rail-foot">
+          <a href="funnel.html">Воронка →</a>
+          <p id="railNote"></p>
+        </div>
+      </aside>
+
+      <main>
+        <header class="top">
+          <div>
+            <p class="eyebrow" id="screenKicker">ИТОГИ</p>
+            <h1 id="screenTitle">Итоги месяца</h1>
+            <p class="sub" id="screenSub"></p>
+          </div>
+          <label class="period">
+            <span>Период</span>
+            <select id="periodFilter"></select>
+          </label>
+        </header>
+
+        <section class="screen active" data-screen="summary">
+          <div class="kpi-row" id="summaryKpi"></div>
+          <div class="card">
+            <h2>Динамика по месяцам</h2>
+            <p class="note">Три месяца подряд — видно тренд, а не только сравнение с прошлым</p>
+            <div class="trend-grid" id="trendGrid"></div>
+          </div>
+          <div class="card">
+            <h2>Что стоит посмотреть</h2>
+            <p class="note">Собрано из данных периода автоматически</p>
+            <div id="insights" class="insights"></div>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="managers">
+          <div class="kpi-row" id="managersKpi"></div>
+          <div class="card">
+            <h2>Отдача на сделку</h2>
+            <p class="note">Прибыль на бронь рядом со средним чеком: это диагностика потока, а не рейтинг людей</p>
+            <table id="managersTable"></table>
+            <p class="caption" id="managersCaption"></p>
+          </div>
+          <div class="card">
+            <h2>Зарплата за период</h2>
+            <p class="note">Комиссия 50% от прибыли минус доля рекламы. Сверено с суммой строк</p>
+            <table id="payrollTable"></table>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="suppliers">
+          <div class="card">
+            <h2>Партнёры по марже</h2>
+            <p class="note">Отсортировано по марже, а не по обороту: зарабатывает маржа</p>
+            <table id="suppliersTable"></table>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="destinations">
+          <div class="card">
+            <h2>Направления по марже</h2>
+            <p class="note">Написания приведены к единому виду, иначе одно направление считается как несколько</p>
+            <table id="destinationsTable"></table>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="ads">
+          <div class="kpi-row" id="adsKpi"></div>
+          <div class="card">
+            <h2>Отдача от рекламы по месяцам</h2>
+            <p class="note" id="adsNote"></p>
+            <div class="trend-grid" id="adsTrend"></div>
+          </div>
+          <div class="card">
+            <h2>Как реклама делится на менеджеров</h2>
+            <p class="note">Расход делится поровну на старших менеджеров, каждый платит половину своей доли</p>
+            <div id="adsSplit"></div>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="money">
+          <div class="kpi-row" id="moneyKpi"></div>
+          <div class="card">
+            <h2>Взаиморасчёты по месяцам</h2>
+            <p class="note">Долг партнёрам растёт вместе с оборотом — важно, чтобы не быстрее</p>
+            <div class="trend-grid" id="moneyTrend"></div>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="quality">
+          <div class="card">
+            <h2>Что мешает считать</h2>
+            <p class="note">Пока это не починено на вводе, любая цифра остаётся предметом спора</p>
+            <div id="qualityList"></div>
+          </div>
+        </section>
+
+        <footer class="foot">
+          <p id="footNote"></p>
+        </footer>
+      </main>
+    </div>
+
+    <script src="rop.js"></script>
+  </body>
+</html>

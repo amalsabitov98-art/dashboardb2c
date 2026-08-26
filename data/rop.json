@@ -1,0 +1,1155 @@
+{
+ "meta": {
+  "title": "Система продаж Turon Tour",
+  "currency": "USD",
+  "generatedFrom": "e3e33dcc-______.xlsx",
+  "generator": "scripts/build_rop_dataset.py",
+  "adNote": "Колонка «общий таргет» в Excel — расходы на рекламу Instagram. Instagram сейчас единственный платный канал, остальные обращения органические.",
+  "marginNote": "Брони без подтверждённой себестоимости в расчёт прибыли и маржи не включены."
+ },
+ "periods": [
+  {
+   "id": "2026-05",
+   "label": "Май 2026",
+   "finance": {
+    "revenue": 127732.0,
+    "cost": 119579.2,
+    "profit": 8152.0,
+    "margin": 0.06382112548147684,
+    "bookings": 26,
+    "travellers": 95,
+    "avgCheck": 4912.7692307692305,
+    "profitPerBooking": 313.53846153846155,
+    "clientPaid": 127732.0,
+    "clientDebt": 0,
+    "supplierPaid": 114982.2,
+    "supplierDebt": 4597.0,
+    "unconfirmed": {
+     "bookings": 0,
+     "revenue": 0
+    }
+   },
+   "ads": {
+    "spend": 950.0,
+    "costPerSale": 36.53846153846154,
+    "romi": 8.581052631578947,
+    "sharePerManager": 118.75,
+    "payingManagers": 4
+   },
+   "managers": [
+    {
+     "id": "sarvinoz",
+     "name": "Сарвиноз",
+     "bookings": 10,
+     "travellers": 38,
+     "revenue": 62747.0,
+     "profit": 4625.0,
+     "margin": 0.0737087032049341,
+     "avgCheck": 6274.7,
+     "profitPerBooking": 462.5,
+     "payroll": {
+      "sales": 10,
+      "profit": 4625,
+      "commission": 2312.5,
+      "target_cost": 118.75,
+      "payout": 2193.75
+     },
+     "payrollMismatch": null
+    },
+    {
+     "id": "aziza",
+     "name": "Азиза",
+     "bookings": 7,
+     "travellers": 29,
+     "revenue": 34590.0,
+     "profit": 1494.0,
+     "margin": 0.04319167389418907,
+     "avgCheck": 4941.428571428572,
+     "profitPerBooking": 213.42857142857142,
+     "payroll": {
+      "sales": 7,
+      "profit": 1494,
+      "commission": 747,
+      "target_cost": 118.75,
+      "payout": 628.25
+     },
+     "payrollMismatch": null
+    },
+    {
+     "id": "abdulkarim",
+     "name": "Абдулкарим",
+     "bookings": 2,
+     "travellers": 13,
+     "revenue": 18000.0,
+     "profit": 1379.0,
+     "margin": 0.07661111111111112,
+     "avgCheck": 9000.0,
+     "profitPerBooking": 689.5,
+     "payroll": {
+      "sales": 2,
+      "profit": 1379,
+      "commission": 689.5,
+      "target_cost": 118.75,
+      "payout": 570.75
+     },
+     "payrollMismatch": null
+    },
+    {
+     "id": "muslimjon",
+     "name": "Муслимжон",
+     "bookings": 7,
+     "travellers": 15,
+     "revenue": 12395.0,
+     "profit": 654.0,
+     "margin": 0.05276321097216619,
+     "avgCheck": 1770.7142857142858,
+     "profitPerBooking": 93.42857142857143,
+     "payroll": {
+      "sales": 7,
+      "profit": 654,
+      "commission": 327,
+      "target_cost": 118.75,
+      "payout": 208.25
+     },
+     "payrollMismatch": null
+    }
+   ],
+   "destinations": [
+    {
+     "name": "Чехия",
+     "bookings": 2,
+     "travellers": 9,
+     "revenue": 31370.0,
+     "profit": 1749.0,
+     "unconfirmed": 0,
+     "margin": 0.05575390500478164,
+     "profitPerBooking": 874.5
+    },
+    {
+     "name": "Шарм-эль-Шейх",
+     "bookings": 5,
+     "travellers": 23,
+     "revenue": 23750.0,
+     "profit": 846.0,
+     "unconfirmed": 0,
+     "margin": 0.03562105263157895,
+     "profitPerBooking": 169.2
+    },
+    {
+     "name": "Турция",
+     "bookings": 5,
+     "travellers": 20,
+     "revenue": 23177.0,
+     "profit": 1752.0,
+     "unconfirmed": 0,
+     "margin": 0.07559218190447427,
+     "profitPerBooking": 350.4
+    },
+    {
+     "name": "Вьетнам",
+     "bookings": 4,
+     "travellers": 18,
+     "revenue": 19510.0,
+     "profit": 980.0,
+     "unconfirmed": 0,
+     "margin": 0.050230650948231675,
+     "profitPerBooking": 245.0
+    },
+    {
+     "name": "Батуми + Ризе",
+     "bookings": 7,
+     "travellers": 14,
+     "revenue": 12875.0,
+     "profit": 640.0,
+     "unconfirmed": 0,
+     "margin": 0.04970873786407767,
+     "profitPerBooking": 91.42857142857143
+    },
+    {
+     "name": "Грузия",
+     "bookings": 1,
+     "travellers": 4,
+     "revenue": 8200.0,
+     "profit": 1625.0,
+     "unconfirmed": 0,
+     "margin": 0.19817073170731708,
+     "profitPerBooking": 1625.0
+    },
+    {
+     "name": "Китай",
+     "bookings": 1,
+     "travellers": 5,
+     "revenue": 7050.0,
+     "profit": 410.0,
+     "unconfirmed": 0,
+     "margin": 0.05815602836879433,
+     "profitPerBooking": 410.0
+    },
+    {
+     "name": "Таиланд",
+     "bookings": 1,
+     "travellers": 2,
+     "revenue": 1800.0,
+     "profit": 150.0,
+     "unconfirmed": 0,
+     "margin": 0.08333333333333333,
+     "profitPerBooking": 150.0
+    }
+   ],
+   "suppliers": [
+    {
+     "name": "Asialuxe",
+     "bookings": 3,
+     "travellers": 13,
+     "revenue": 38070.0,
+     "profit": 2393.0,
+     "unconfirmed": 0,
+     "margin": 0.06285789335434726,
+     "profitPerBooking": 797.6666666666666
+    },
+    {
+     "name": "Pegas",
+     "bookings": 2,
+     "travellers": 15,
+     "revenue": 18400.0,
+     "profit": 1152.0,
+     "unconfirmed": 0,
+     "margin": 0.06260869565217392,
+     "profitPerBooking": 576.0
+    },
+    {
+     "name": "Flykhiva",
+     "bookings": 3,
+     "travellers": 11,
+     "revenue": 14000.0,
+     "profit": 660.0,
+     "unconfirmed": 0,
+     "margin": 0.047142857142857146,
+     "profitPerBooking": 220.0
+    },
+    {
+     "name": "Turon (свой продукт)",
+     "bookings": 7,
+     "travellers": 14,
+     "revenue": 12875.0,
+     "profit": 640.0,
+     "unconfirmed": 0,
+     "margin": 0.04970873786407767,
+     "profitPerBooking": 91.42857142857143
+    },
+    {
+     "name": "Prestige",
+     "bookings": 2,
+     "travellers": 9,
+     "revenue": 12450.0,
+     "profit": 689.0,
+     "unconfirmed": 0,
+     "margin": 0.05534136546184739,
+     "profitPerBooking": 344.5
+    },
+    {
+     "name": "Individual (свой подбор)",
+     "bookings": 3,
+     "travellers": 9,
+     "revenue": 11877.0,
+     "profit": 1928.0,
+     "unconfirmed": 0,
+     "margin": 0.16233055485391934,
+     "profitPerBooking": 642.6666666666666
+    },
+    {
+     "name": "Kompas",
+     "bookings": 2,
+     "travellers": 11,
+     "revenue": 9400.0,
+     "profit": 266.0,
+     "unconfirmed": 0,
+     "margin": 0.028297872340425533,
+     "profitPerBooking": 133.0
+    },
+    {
+     "name": "Crystal Bay",
+     "bookings": 1,
+     "travellers": 6,
+     "revenue": 4840.0,
+     "profit": 161.0,
+     "unconfirmed": 0,
+     "margin": 0.03326446280991736,
+     "profitPerBooking": 161.0
+    },
+    {
+     "name": "Fun & Sun",
+     "bookings": 1,
+     "travellers": 2,
+     "revenue": 2170.0,
+     "profit": 123.0,
+     "unconfirmed": 0,
+     "margin": 0.05668202764976959,
+     "profitPerBooking": 123.0
+    },
+    {
+     "name": "Easybooking",
+     "bookings": 1,
+     "travellers": 3,
+     "revenue": 2150.0,
+     "profit": 70.0,
+     "unconfirmed": 0,
+     "margin": 0.03255813953488372,
+     "profitPerBooking": 70.0
+    },
+    {
+     "name": "Vipturkey",
+     "bookings": 1,
+     "travellers": 2,
+     "revenue": 1500.0,
+     "profit": 70.0,
+     "unconfirmed": 0,
+     "margin": 0.04666666666666667,
+     "profitPerBooking": 70.0
+    }
+   ],
+   "quality": [
+    {
+     "period": "2026-05",
+     "manager": "aziza",
+     "severity": "high",
+     "title": "Себестоимость сохранена текстом",
+     "detail": "Давлетов Сардор: значение «4548,5» не суммируется в Excel."
+    },
+    {
+     "period": "2026-05",
+     "manager": "sarvinoz",
+     "severity": "high",
+     "title": "Себестоимость сохранена текстом",
+     "detail": "Шерзод Ахмедов: значение «5120,7» не суммируется в Excel."
+    }
+   ]
+  },
+  {
+   "id": "2026-06",
+   "label": "Июнь 2026",
+   "finance": {
+    "revenue": 93949.0,
+    "cost": 88502.0,
+    "profit": 5417.0,
+    "margin": 0.05765894261780328,
+    "bookings": 27,
+    "travellers": 85,
+    "avgCheck": 3479.5925925925926,
+    "profitPerBooking": 200.62962962962962,
+    "clientPaid": 93949.0,
+    "clientDebt": 0,
+    "supplierPaid": 78556.9,
+    "supplierDebt": 9945.1,
+    "unconfirmed": {
+     "bookings": 0,
+     "revenue": 0
+    }
+   },
+   "ads": {
+    "spend": 278.0,
+    "costPerSale": 10.296296296296296,
+    "romi": 19.485611510791365,
+    "sharePerManager": 34.75,
+    "payingManagers": 4
+   },
+   "managers": [
+    {
+     "id": "sarvinoz",
+     "name": "Сарвиноз",
+     "bookings": 12,
+     "travellers": 34,
+     "revenue": 34650.0,
+     "profit": 2713.0,
+     "margin": 0.0782972582972583,
+     "avgCheck": 2887.5,
+     "profitPerBooking": 226.08333333333334,
+     "payroll": {
+      "sales": 12,
+      "profit": 2713,
+      "commission": 1356.5,
+      "target_cost": 35,
+      "payout": 1321.5
+     },
+     "payrollMismatch": null
+    },
+    {
+     "id": "muslimjon",
+     "name": "Муслимжон",
+     "bookings": 8,
+     "travellers": 26,
+     "revenue": 30555.0,
+     "profit": 1482.0,
+     "margin": 0.0485027000490918,
+     "avgCheck": 3819.375,
+     "profitPerBooking": 185.25,
+     "payroll": {
+      "sales": 8,
+      "profit": 1482,
+      "commission": 741,
+      "target_cost": 35,
+      "payout": 706
+     },
+     "payrollMismatch": null
+    },
+    {
+     "id": "aziza",
+     "name": "Азиза",
+     "bookings": 4,
+     "travellers": 16,
+     "revenue": 19124.0,
+     "profit": 814.0,
+     "margin": 0.04256431708847522,
+     "avgCheck": 4781.0,
+     "profitPerBooking": 203.5,
+     "payroll": {
+      "sales": 4,
+      "profit": 814,
+      "commission": 407,
+      "target_cost": 35,
+      "payout": 372
+     },
+     "payrollMismatch": null
+    },
+    {
+     "id": "abdulkarim",
+     "name": "Абдулкарим",
+     "bookings": 3,
+     "travellers": 9,
+     "revenue": 9620.0,
+     "profit": 408.0,
+     "margin": 0.042411642411642414,
+     "avgCheck": 3206.6666666666665,
+     "profitPerBooking": 136.0,
+     "payroll": {
+      "sales": 3,
+      "profit": 408,
+      "commission": 204,
+      "target_cost": 35,
+      "payout": 169
+     },
+     "payrollMismatch": null
+    }
+   ],
+   "destinations": [
+    {
+     "name": "Турция",
+     "bookings": 4,
+     "travellers": 19,
+     "revenue": 23494.0,
+     "profit": 1330.0,
+     "unconfirmed": 0,
+     "margin": 0.056610198348514516,
+     "profitPerBooking": 332.5
+    },
+    {
+     "name": "Вьетнам",
+     "bookings": 6,
+     "travellers": 19,
+     "revenue": 20820.0,
+     "profit": 906.0,
+     "unconfirmed": 0,
+     "margin": 0.04351585014409222,
+     "profitPerBooking": 151.0
+    },
+    {
+     "name": "Батуми + Ризе",
+     "bookings": 6,
+     "travellers": 16,
+     "revenue": 14745.0,
+     "profit": 710.0,
+     "unconfirmed": 0,
+     "margin": 0.04815191590369617,
+     "profitPerBooking": 118.33333333333333
+    },
+    {
+     "name": "Шарм-эль-Шейх",
+     "bookings": 2,
+     "travellers": 8,
+     "revenue": 10330.0,
+     "profit": 664.0,
+     "unconfirmed": 0,
+     "margin": 0.06427879961277831,
+     "profitPerBooking": 332.0
+    },
+    {
+     "name": "Таиланд",
+     "bookings": 3,
+     "travellers": 9,
+     "revenue": 8450.0,
+     "profit": 309.0,
+     "unconfirmed": 0,
+     "margin": 0.03656804733727811,
+     "profitPerBooking": 103.0
+    },
+    {
+     "name": "Дубай",
+     "bookings": 1,
+     "travellers": 5,
+     "revenue": 7000.0,
+     "profit": 300.0,
+     "unconfirmed": 0,
+     "margin": 0.04285714285714286,
+     "profitPerBooking": 300.0
+    },
+    {
+     "name": "Грузия",
+     "bookings": 4,
+     "travellers": 7,
+     "revenue": 5490.0,
+     "profit": 925.0,
+     "unconfirmed": 0,
+     "margin": 0.16848816029143898,
+     "profitPerBooking": 231.25
+    },
+    {
+     "name": "Санкт-Петербург",
+     "bookings": 1,
+     "travellers": 2,
+     "revenue": 3620.0,
+     "profit": 273.0,
+     "unconfirmed": 0,
+     "margin": 0.07541436464088398,
+     "profitPerBooking": 273.0
+    }
+   ],
+   "suppliers": [
+    {
+     "name": "Turon (свой продукт)",
+     "bookings": 6,
+     "travellers": 16,
+     "revenue": 14745.0,
+     "profit": 710.0,
+     "unconfirmed": 0,
+     "margin": 0.04815191590369617,
+     "profitPerBooking": 118.33333333333333
+    },
+    {
+     "name": "Easybooking",
+     "bookings": 6,
+     "travellers": 12,
+     "revenue": 10030.0,
+     "profit": 1013.0,
+     "unconfirmed": 0,
+     "margin": 0.10099700897308075,
+     "profitPerBooking": 168.83333333333334
+    },
+    {
+     "name": "Prestige",
+     "bookings": 2,
+     "travellers": 7,
+     "revenue": 9850.0,
+     "profit": 368.0,
+     "unconfirmed": 0,
+     "margin": 0.037360406091370556,
+     "profitPerBooking": 184.0
+    },
+    {
+     "name": "Asialuxe",
+     "bookings": 1,
+     "travellers": 5,
+     "revenue": 8640.0,
+     "profit": 799.0,
+     "unconfirmed": 0,
+     "margin": 0.09247685185185185,
+     "profitPerBooking": 799.0
+    },
+    {
+     "name": "Fun & Sun",
+     "bookings": 1,
+     "travellers": 6,
+     "revenue": 8500.0,
+     "profit": 514.0,
+     "unconfirmed": 0,
+     "margin": 0.060470588235294116,
+     "profitPerBooking": 514.0
+    },
+    {
+     "name": "Kazunion",
+     "bookings": 2,
+     "travellers": 6,
+     "revenue": 8340.0,
+     "profit": 638.0,
+     "unconfirmed": 0,
+     "margin": 0.07649880095923262,
+     "profitPerBooking": 319.0
+    },
+    {
+     "name": "Velvek",
+     "bookings": 1,
+     "travellers": 6,
+     "revenue": 7754.0,
+     "profit": 254.0,
+     "unconfirmed": 0,
+     "margin": 0.03275728656177457,
+     "profitPerBooking": 254.0
+    },
+    {
+     "name": "Crystal Bay",
+     "bookings": 2,
+     "travellers": 8,
+     "revenue": 7600.0,
+     "profit": 305.0,
+     "unconfirmed": 0,
+     "margin": 0.04013157894736842,
+     "profitPerBooking": 152.5
+    },
+    {
+     "name": "Pegas",
+     "bookings": 3,
+     "travellers": 6,
+     "revenue": 6370.0,
+     "profit": 381.0,
+     "unconfirmed": 0,
+     "margin": 0.059811616954474095,
+     "profitPerBooking": 127.0
+    },
+    {
+     "name": "Kompas",
+     "bookings": 1,
+     "travellers": 5,
+     "revenue": 4400.0,
+     "profit": 33.0,
+     "unconfirmed": 0,
+     "margin": 0.0075,
+     "profitPerBooking": 33.0
+    },
+    {
+     "name": "Centrum Holidays",
+     "bookings": 1,
+     "travellers": 6,
+     "revenue": 4100.0,
+     "profit": 129.0,
+     "unconfirmed": 0,
+     "margin": 0.03146341463414634,
+     "profitPerBooking": 129.0
+    },
+    {
+     "name": "Avia + Ratehawk",
+     "bookings": 1,
+     "travellers": 2,
+     "revenue": 3620.0,
+     "profit": 273.0,
+     "unconfirmed": 0,
+     "margin": 0.07541436464088398,
+     "profitPerBooking": 273.0
+    }
+   ],
+   "quality": []
+  },
+  {
+   "id": "2026-07",
+   "label": "Июль 2026",
+   "finance": {
+    "revenue": 206271.0,
+    "cost": 186247.0,
+    "profit": 13144.0,
+    "margin": 0.0637219967906298,
+    "bookings": 53,
+    "travellers": 167,
+    "avgCheck": 3891.9056603773583,
+    "profitPerBooking": 248.0,
+    "clientPaid": 198651.0,
+    "clientDebt": 7620.0,
+    "supplierPaid": 173185.0,
+    "supplierDebt": 13062.0,
+    "unconfirmed": {
+     "bookings": 4,
+     "revenue": 9670.0
+    }
+   },
+   "ads": {
+    "spend": 786.0,
+    "costPerSale": 14.830188679245284,
+    "romi": 16.72264631043257,
+    "sharePerManager": 98.25,
+    "payingManagers": 4
+   },
+   "managers": [
+    {
+     "id": "muslimjon",
+     "name": "Муслимжон",
+     "bookings": 11,
+     "travellers": 47,
+     "revenue": 59437.0,
+     "profit": 4026.0,
+     "margin": 0.06773558557800696,
+     "avgCheck": 5403.363636363636,
+     "profitPerBooking": 366.0,
+     "payroll": {
+      "sales": 11,
+      "profit": 4026,
+      "commission": 2013,
+      "target_cost": 98.25,
+      "payout": 1914.75
+     },
+     "payrollMismatch": null
+    },
+    {
+     "id": "sarvinoz",
+     "name": "Сарвиноз",
+     "bookings": 19,
+     "travellers": 52,
+     "revenue": 59295.0,
+     "profit": 3541.0,
+     "margin": 0.059718357365713806,
+     "avgCheck": 3120.7894736842104,
+     "profitPerBooking": 186.3684210526316,
+     "payroll": {
+      "sales": 19,
+      "profit": 3691,
+      "commission": 1845.5,
+      "target_cost": 98.25,
+      "payout": 1747.25
+     },
+     "payrollMismatch": {
+      "blockProfit": 3691,
+      "rowProfit": 3541.0,
+      "delta": 150.0,
+      "commissionDelta": 75.0
+     }
+    },
+    {
+     "id": "aziza",
+     "name": "Азиза",
+     "bookings": 12,
+     "travellers": 36,
+     "revenue": 47975.0,
+     "profit": 3515.0,
+     "margin": 0.07326732673267326,
+     "avgCheck": 3997.9166666666665,
+     "profitPerBooking": 292.9166666666667,
+     "payroll": {
+      "sales": 12,
+      "profit": 3415,
+      "commission": 1707.5,
+      "target_cost": 98.25,
+      "payout": 1609.25
+     },
+     "payrollMismatch": {
+      "blockProfit": 3415,
+      "rowProfit": 3515.0,
+      "delta": -100.0,
+      "commissionDelta": -50.0
+     }
+    },
+    {
+     "id": "abdulkarim",
+     "name": "Абдулкарим",
+     "bookings": 7,
+     "travellers": 25,
+     "revenue": 34500.0,
+     "profit": 1706.0,
+     "margin": 0.04944927536231884,
+     "avgCheck": 4928.571428571428,
+     "profitPerBooking": 243.71428571428572,
+     "payroll": {
+      "sales": 7,
+      "profit": 1706,
+      "commission": 853,
+      "target_cost": 98.25,
+      "payout": 754.75
+     },
+     "payrollMismatch": null
+    },
+    {
+     "id": "shahnoza",
+     "name": "Шахноза",
+     "bookings": 3,
+     "travellers": 6,
+     "revenue": 4094.0,
+     "profit": 306.0,
+     "margin": 0.07474352711284807,
+     "avgCheck": 1364.6666666666667,
+     "profitPerBooking": 102.0,
+     "payroll": {
+      "sales": 3,
+      "profit": 163,
+      "commission": 81.5,
+      "target_cost": 0,
+      "payout": 81.5
+     },
+     "payrollMismatch": {
+      "blockProfit": 163,
+      "rowProfit": 306.0,
+      "delta": -143.0,
+      "commissionDelta": -71.5
+     }
+    },
+    {
+     "id": "madina",
+     "name": "Мадина",
+     "bookings": 1,
+     "travellers": 1,
+     "revenue": 970.0,
+     "profit": 50.0,
+     "margin": 0.05154639175257732,
+     "avgCheck": 970.0,
+     "profitPerBooking": 50.0,
+     "payroll": {
+      "sales": 1,
+      "profit": 50,
+      "commission": 25,
+      "target_cost": 0,
+      "payout": 25
+     },
+     "payrollMismatch": null
+    }
+   ],
+   "destinations": [
+    {
+     "name": "Турция",
+     "bookings": 16,
+     "travellers": 55,
+     "revenue": 77085.0,
+     "profit": 4566.0,
+     "unconfirmed": 2,
+     "margin": 0.05923331387429461,
+     "profitPerBooking": 285.375
+    },
+    {
+     "name": "Шарм-эль-Шейх",
+     "bookings": 10,
+     "travellers": 32,
+     "revenue": 38330.0,
+     "profit": 2708.0,
+     "unconfirmed": 0,
+     "margin": 0.07064962170623533,
+     "profitPerBooking": 270.8
+    },
+    {
+     "name": "Вьетнам",
+     "bookings": 4,
+     "travellers": 25,
+     "revenue": 27030.0,
+     "profit": 2117.0,
+     "unconfirmed": 1,
+     "margin": 0.07832038475767665,
+     "profitPerBooking": 529.25
+    },
+    {
+     "name": "Батуми + Ризе",
+     "bookings": 10,
+     "travellers": 25,
+     "revenue": 22985.0,
+     "profit": 1180.0,
+     "unconfirmed": 0,
+     "margin": 0.051337829018925384,
+     "profitPerBooking": 118.0
+    },
+    {
+     "name": "Бали",
+     "bookings": 2,
+     "travellers": 6,
+     "revenue": 15900.0,
+     "profit": 910.0,
+     "unconfirmed": 0,
+     "margin": 0.057232704402515724,
+     "profitPerBooking": 455.0
+    },
+    {
+     "name": "Китай",
+     "bookings": 3,
+     "travellers": 7,
+     "revenue": 8627.0,
+     "profit": 457.0,
+     "unconfirmed": 0,
+     "margin": 0.05297322360032456,
+     "profitPerBooking": 152.33333333333334
+    },
+    {
+     "name": "Малайзия",
+     "bookings": 2,
+     "travellers": 4,
+     "revenue": 5250.0,
+     "profit": 443.0,
+     "unconfirmed": 0,
+     "margin": 0.08438095238095238,
+     "profitPerBooking": 221.5
+    },
+    {
+     "name": "Нафталан",
+     "bookings": 1,
+     "travellers": 2,
+     "revenue": 2970.0,
+     "profit": 0.0,
+     "unconfirmed": 1,
+     "margin": null,
+     "profitPerBooking": null
+    },
+    {
+     "name": "Умра",
+     "bookings": 1,
+     "travellers": 2,
+     "revenue": 2900.0,
+     "profit": 100.0,
+     "unconfirmed": 0,
+     "margin": 0.034482758620689655,
+     "profitPerBooking": 100.0
+    },
+    {
+     "name": "Иссык-Куль",
+     "bookings": 1,
+     "travellers": 3,
+     "revenue": 1994.0,
+     "profit": 88.0,
+     "unconfirmed": 0,
+     "margin": 0.044132397191574725,
+     "profitPerBooking": 88.0
+    },
+    {
+     "name": "Узбекистан",
+     "bookings": 1,
+     "travellers": 3,
+     "revenue": 1850.0,
+     "profit": 300.0,
+     "unconfirmed": 0,
+     "margin": 0.16216216216216217,
+     "profitPerBooking": 300.0
+    },
+    {
+     "name": "Дубай",
+     "bookings": 1,
+     "travellers": 2,
+     "revenue": 1150.0,
+     "profit": 75.0,
+     "unconfirmed": 0,
+     "margin": 0.06521739130434782,
+     "profitPerBooking": 75.0
+    },
+    {
+     "name": "Визовые услуги",
+     "bookings": 1,
+     "travellers": 1,
+     "revenue": 200.0,
+     "profit": 200.0,
+     "unconfirmed": 0,
+     "margin": 1.0,
+     "profitPerBooking": 200.0
+    }
+   ],
+   "suppliers": [
+    {
+     "name": "Kazunion",
+     "bookings": 3,
+     "travellers": 21,
+     "revenue": 27050.0,
+     "profit": 1254.0,
+     "unconfirmed": 0,
+     "margin": 0.04635859519408503,
+     "profitPerBooking": 418.0
+    },
+    {
+     "name": "Individual (свой подбор)",
+     "bookings": 9,
+     "travellers": 22,
+     "revenue": 26635.0,
+     "profit": 2061.0,
+     "unconfirmed": 2,
+     "margin": 0.07737938802327764,
+     "profitPerBooking": 229.0
+    },
+    {
+     "name": "Asialuxe",
+     "bookings": 5,
+     "travellers": 15,
+     "revenue": 26550.0,
+     "profit": 1674.0,
+     "unconfirmed": 1,
+     "margin": 0.06305084745762712,
+     "profitPerBooking": 334.8
+    },
+    {
+     "name": "Turon (свой продукт)",
+     "bookings": 10,
+     "travellers": 25,
+     "revenue": 22985.0,
+     "profit": 1180.0,
+     "unconfirmed": 0,
+     "margin": 0.051337829018925384,
+     "profitPerBooking": 118.0
+    },
+    {
+     "name": "Batik",
+     "bookings": 3,
+     "travellers": 9,
+     "revenue": 20200.0,
+     "profit": 1210.0,
+     "unconfirmed": 0,
+     "margin": 0.0599009900990099,
+     "profitPerBooking": 403.3333333333333
+    },
+    {
+     "name": "Kompas",
+     "bookings": 2,
+     "travellers": 18,
+     "revenue": 18880.0,
+     "profit": 1764.0,
+     "unconfirmed": 0,
+     "margin": 0.0934322033898305,
+     "profitPerBooking": 882.0
+    },
+    {
+     "name": "Prestige",
+     "bookings": 5,
+     "travellers": 13,
+     "revenue": 16900.0,
+     "profit": 827.0,
+     "unconfirmed": 1,
+     "margin": 0.04893491124260355,
+     "profitPerBooking": 165.4
+    },
+    {
+     "name": "Pegas",
+     "bookings": 3,
+     "travellers": 8,
+     "revenue": 9150.0,
+     "profit": 295.0,
+     "unconfirmed": 0,
+     "margin": 0.03224043715846994,
+     "profitPerBooking": 98.33333333333333
+    },
+    {
+     "name": "Fun & Sun",
+     "bookings": 1,
+     "travellers": 8,
+     "revenue": 8800.0,
+     "profit": 700.0,
+     "unconfirmed": 0,
+     "margin": 0.07954545454545454,
+     "profitPerBooking": 700.0
+    },
+    {
+     "name": "Easybooking",
+     "bookings": 3,
+     "travellers": 7,
+     "revenue": 7580.0,
+     "profit": 451.0,
+     "unconfirmed": 0,
+     "margin": 0.05949868073878628,
+     "profitPerBooking": 150.33333333333334
+    },
+    {
+     "name": "Izel",
+     "bookings": 1,
+     "travellers": 3,
+     "revenue": 4000.0,
+     "profit": 320.0,
+     "unconfirmed": 0,
+     "margin": 0.08,
+     "profitPerBooking": 320.0
+    },
+    {
+     "name": "Velvek",
+     "bookings": 1,
+     "travellers": 4,
+     "revenue": 3920.0,
+     "profit": 244.0,
+     "unconfirmed": 0,
+     "margin": 0.06224489795918367,
+     "profitPerBooking": 244.0
+    },
+    {
+     "name": "Centrum Holidays",
+     "bookings": 1,
+     "travellers": 3,
+     "revenue": 3600.0,
+     "profit": 300.0,
+     "unconfirmed": 0,
+     "margin": 0.08333333333333333,
+     "profitPerBooking": 300.0
+    },
+    {
+     "name": "Selfie",
+     "bookings": 1,
+     "travellers": 3,
+     "revenue": 2950.0,
+     "profit": 230.0,
+     "unconfirmed": 0,
+     "margin": 0.07796610169491526,
+     "profitPerBooking": 230.0
+    },
+    {
+     "name": "Etihad",
+     "bookings": 1,
+     "travellers": 2,
+     "revenue": 2900.0,
+     "profit": 100.0,
+     "unconfirmed": 0,
+     "margin": 0.034482758620689655,
+     "profitPerBooking": 100.0
+    },
+    {
+     "name": "Malva",
+     "bookings": 1,
+     "travellers": 3,
+     "revenue": 1994.0,
+     "profit": 88.0,
+     "unconfirmed": 0,
+     "margin": 0.044132397191574725,
+     "profitPerBooking": 88.0
+    },
+    {
+     "name": "Bilet",
+     "bookings": 1,
+     "travellers": 1,
+     "revenue": 1027.0,
+     "profit": 103.0,
+     "unconfirmed": 0,
+     "margin": 0.1002921129503408,
+     "profitPerBooking": 103.0
+    },
+    {
+     "name": "Avia + Ratehawk",
+     "bookings": 1,
+     "travellers": 1,
+     "revenue": 950.0,
+     "profit": 143.0,
+     "unconfirmed": 0,
+     "margin": 0.15052631578947367,
+     "profitPerBooking": 143.0
+    },
+    {
+     "name": "Не указан",
+     "bookings": 1,
+     "travellers": 1,
+     "revenue": 200.0,
+     "profit": 200.0,
+     "unconfirmed": 0,
+     "margin": 1.0,
+     "profitPerBooking": 200.0
+    }
+   ],
+   "quality": [
+    {
+     "period": "2026-07",
+     "manager": "sarvinoz",
+     "severity": "medium",
+     "title": "Не заполнена прибыль",
+     "detail": "ASAD: продажа на $3 500 без чистой прибыли."
+    },
+    {
+     "period": "2026-07",
+     "manager": "sarvinoz",
+     "severity": "medium",
+     "title": "Не заполнена прибыль",
+     "detail": "FERUZAKHON: продажа на $2 970 без чистой прибыли."
+    },
+    {
+     "period": "2026-07",
+     "manager": "sarvinoz",
+     "severity": "medium",
+     "title": "Не заполнена прибыль",
+     "detail": "GIYOS : продажа на $3 200 без чистой прибыли."
+    },
+    {
+     "period": "2026-07",
+     "manager": "sarvinoz",
+     "severity": "medium",
+     "title": "Отрицательный долг клиента",
+     "detail": "RAVSHANBEK: долг $-1 200 — в отчёте это уменьшает общую задолженность вместо того, чтобы её увеличить."
+    }
+   ]
+  }
+ ]
+}

@@ -93,6 +93,11 @@ PAYROLL = {
     },
 }
 
+# Колонка «общий таргет» в Excel — это расходы на рекламу Instagram за месяц.
+# Она делится поровну на старших менеджеров, и каждый платит половину своей
+# доли: вторую половину берёт компания. Отсюда вычет в блоке зарплаты.
+AD_SPEND = {"2026-05": 950.0, "2026-06": 278.0, "2026-07": 786.0}
+
 STAGES = [
     {"id": "new", "label": "Новый лид", "kind": "open"},
     {"id": "no_answer", "label": "Не поднял трубку", "kind": "open"},
@@ -221,6 +226,7 @@ def read_bookings(path: Path):
                     "profit": profit,
                     "paid": paid,
                     "debt": debt,
+                    "supplierPaid": to_number(get("supplier_paid")),
                 }
             )
 
